@@ -198,7 +198,7 @@ public class BicicletaServico
         Tranca tranca_mock = new Tranca(8888, "coordenadas mockadas", "1000",
                                         "modelo mockado");
         tranca_mock.setStatus(Status.Tranca.LIVRE);
-//        TrancaServico.addTranca(tranca_mock); // Continuar!!!
+        TrancaServico.postTranca(tranca_mock);
 
         Totem totem_mock = new Totem("coordenadas mockadas");
         totem_mock.addTranca(tranca_mock);
@@ -215,7 +215,7 @@ public class BicicletaServico
     public static Object adicionarMock(String obj)
     {
         deleteBicicletas();
-//        TrancaServico.deleteTrancas(); Continuar!!!
+        TrancaServico.deleteTrancas();
         TotemServico.deleteTotens();
 
         Bicicleta bicicleta_mock = new Bicicleta("marca mockada", "modelo mockado",
@@ -225,8 +225,7 @@ public class BicicletaServico
         Tranca tranca_mock = new Tranca(8888, "coordenadas mockadas", "1000",
                                  "modelo mockado");
         tranca_mock.setBicicleta(bicicleta_mock.getId());
-//        TrancaServico.addTranca(tranca_mock); Continuar!!!
-
+        TrancaServico.postTranca(tranca_mock);
         Totem totem_mock = new Totem("coordenadas mockadas");
         totem_mock.addBicicleta(bicicleta_mock);
         totem_mock.addTranca(tranca_mock);
@@ -235,8 +234,8 @@ public class BicicletaServico
         if (obj.equals("bicicleta"))
             return bicicletas.get(bicicletas.size() - 1);
         else if (obj.equals("tranca"))
-            return null;
-//            return TrancaServico.getTranca(TrancaServico.sizeTrancas() - 1); Continuar!!!
+            return TrancaServico.getTranca(TrancaServico.getTamanhoListaTrancas() - 1);
+
         else if (obj.equals("totem"))
             return TotemServico.getTotem(TotemServico.getTamanhoRedeTotens() - 1);
         else

@@ -98,29 +98,42 @@ public class BicicletaControle
             ctx.result(FuncoesJson.gerarResponseErro(bicicleta.getId(), "404", Retornos.DADOS_INVALIDOS));
         }
     }
-    //endregion POST Bicicleta
 
-    //region PUT Bicicleta
-    public static void putBicicleta(Context ctx)
+    public static void postBicicleta_RetirarDaRede(Context ctx)
     {
-        String idBicicleta = ctx.pathParam(("id"));
-        Bicicleta bicicleta = BicicletaServico.getBicicleta(idBicicleta);
+        String[] tranca_e_Bicicleta = BicicletaServico.getTranca_e_Bicicleta(ctx.body());
+        Bicicleta bicicleta = BicicletaServico.getBicicleta(tranca_e_Bicicleta[1]);
+        Tranca tranca = TrancaServico.getTranca(tranca_e_Bicicleta[0]);
 
-        if (bicicleta != null)
+        if (tranca != null && bicicleta != null)
         {
-            Bicicleta bicicletaEditada = BicicletaServico.putBicicleta(ctx.body(), bicicleta);
+            if (bicicleta.getStatus().equals(Status.Bicicleta.REPARO_SOLICITADO)
+                    && tranca.getBicicleta().equals(bicicleta.getId()))
+            {
+                tranca.setStatus(Status.Tranca.LIVRE);
+                tranca.setBicicleta(null);
+                TotemServico.postBicicleta_RetirarDaRedeTotens(bicicleta);
 
-            ctx.status(200);
-            ctx.result(bicicletaEditada.toString());
+                String bodyEmail = TotemServico.montarEmail_BicicletaRedeDeTotens("emailCiclista@mockado.com",
+                        "Retirada", new Date(System.currentTimeMillis()), bicicleta.getNumero(),
+                        tranca.getNumero());
+                EnviarEmailServico.notificarViaEmail(bodyEmail);
+            }
+            else
+            {
+                ctx.status(422);
+                ctx.result(FuncoesJson.gerarResponseErro(bicicleta.getId(), "422",
+                        Retornos.NAO_ENCONTRADO + "ou não precisa de reparo"));
+            }
         }
         else
         {
-            ctx.status(404);
-            ctx.result(FuncoesJson.gerarResponseErro(idBicicleta, "404", Retornos.NAO_ENCONTRADO));
+            ctx.status(400);
+            ctx.result(FuncoesJson.gerarResponseErro(bicicleta.getId(), "404", Retornos.NAO_ENCONTRADO));
         }
     }
 
-    public static void putBicicletaStatus(Context ctx)
+    public static void postBicicletaStatus(Context ctx)
     {
         String idBicicleta = ctx.pathParam("id");
         String statusBicicleta = ctx.pathParam("acao").toUpperCase();
@@ -154,6 +167,27 @@ public class BicicletaControle
                 ctx.status(200);
                 ctx.result(bicicleta.toString());
             }
+        }
+        else
+        {
+            ctx.status(404);
+            ctx.result(FuncoesJson.gerarResponseErro(idBicicleta, "404", Retornos.NAO_ENCONTRADO));
+        }
+    }
+    //endregion POST Bicicleta
+
+    //region PUT Bicicleta
+    public static void putBicicleta(Context ctx)
+    {
+        String idBicicleta = ctx.pathParam(("id"));
+        Bicicleta bicicleta = BicicletaServico.getBicicleta(idBicicleta);
+
+        if (bicicleta != null)
+        {
+            Bicicleta bicicletaEditada = BicicletaServico.putBicicleta(ctx.body(), bicicleta);
+
+            ctx.status(200);
+            ctx.result(bicicletaEditada.toString());
         }
         else
         {
@@ -197,40 +231,6 @@ public class BicicletaControle
         {
             ctx.status(404);
             ctx.result(FuncoesJson.gerarResponseErro(idBicicleta, "404", Retornos.NAO_ENCONTRADO));
-        }
-    }
-
-    public static void deleteBicicletaRedeTotens(Context ctx)
-    {
-        String[] tranca_e_Bicicleta = BicicletaServico.getTranca_e_Bicicleta(ctx.body());
-        Bicicleta bicicleta = BicicletaServico.getBicicleta(tranca_e_Bicicleta[1]);
-        Tranca tranca = TrancaServico.getTranca(tranca_e_Bicicleta[0]);
-
-        if (tranca != null && bicicleta != null)
-        {
-            if (bicicleta.getStatus().equals(Status.Bicicleta.REPARO_SOLICITADO)
-             && tranca.getBicicleta().equals(bicicleta.getId()))
-            {
-                tranca.setStatus(Status.Tranca.LIVRE);
-                tranca.setBicicleta(null);
-                TotemServico.deleteBicicletaRedeDeTotens(bicicleta);
-
-                String bodyEmail = TotemServico.montarEmail_BicicletaRedeDeTotens("emailCiclista@mockado.com",
-                                   "Retirada", new Date(System.currentTimeMillis()), bicicleta.getNumero(),
-                                    tranca.getNumero());
-                EnviarEmailServico.notificarViaEmail(bodyEmail);
-            }
-            else
-            {
-                ctx.status(422);
-                ctx.result(FuncoesJson.gerarResponseErro(bicicleta.getId(), "422",
-                           Retornos.NAO_ENCONTRADO + "ou não precisa de reparo"));
-            }
-        }
-        else
-        {
-            ctx.status(400);
-            ctx.result(FuncoesJson.gerarResponseErro(bicicleta.getId(), "404", Retornos.NAO_ENCONTRADO));
         }
     }
     //endregion DELETE Bicicleta

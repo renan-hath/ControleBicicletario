@@ -19,7 +19,7 @@ public class TotemControle
     //region Métodos do controle Totem
 
     //region GET Totem
-    public static void getTotem(Context ctx)
+    public static void getTotens(Context ctx)
     {
         ctx.status(200); // OK
         ctx.result(TotemServico.getTotens());

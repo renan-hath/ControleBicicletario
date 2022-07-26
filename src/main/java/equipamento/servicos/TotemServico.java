@@ -145,6 +145,12 @@ public class TotemServico
                                    totem.addBicicleta(bicicleta);
                                });
     }
+
+    public static void postBicicleta_RetirarDaRedeTotens(Bicicleta bicicleta)
+    {
+        totens.forEach(totem ->
+                totem.getBicicletas().remove(bicicleta));
+    }
     //endregion POST Bicicleta na Rede de Totens
 
     //region PUT Bicicleta na Rede de Totens
@@ -165,14 +171,6 @@ public class TotemServico
                                });
     }
     //endregion PUT Bicicleta na Rede de Totens
-
-    //region DELETE Bicicleta da Rede de Totens
-    public static void deleteBicicletaRedeDeTotens(Bicicleta bicicleta)
-    {
-        totens.forEach(totem ->
-                       totem.getBicicletas().remove(bicicleta));
-    }
-    //endregion DELETE Bicicleta da Rede de Totens
 
 
     //region GET Trancas de Totem
@@ -195,12 +193,18 @@ public class TotemServico
     //endregion GET Trancas de Totem
 
     //region POST Tranca na Rede de Totens
-    public static void postTrancaRedeDeTotens(String idTotem, Tranca tranca)
+    public static void postTranca_IntegrarNaRedeDeTotens(String idTotem, Tranca tranca)
     {
         totens.stream().filter(totem ->
                                idTotem.equals(totem.getId())).
                                findFirst().ifPresent(totem ->
                                totem.addTranca(tranca));
+    }
+
+    public static void postTranca_RetirarDaRedeDeTotens(Tranca tranca)
+    {
+        totens.forEach(totem ->
+                totem.getTrancas().remove(tranca));
     }
     //endregion POST Tranca na Rede de Totens
 
@@ -223,14 +227,6 @@ public class TotemServico
 
     }
     //endregion PUT Tranca na Rede de Totens
-
-    //region DELETE Tranca da Rede de Totens
-    public static void deleteTrancaRedeDeTotens(Tranca tranca)
-    {
-        totens.forEach(totem ->
-                       totem.getTrancas().remove(tranca));
-    }
-    //endregion DELETE Tranca da Rede de Totens
 
 
     //region Mocks
