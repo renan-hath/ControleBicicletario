@@ -2,7 +2,7 @@ package equipamento.constantes;
 
 public class Endpoints
 {
-    public Endpoints () {}
+    private Endpoints () {}
 
 
     public static final String BICICLETA = "bicicleta/";

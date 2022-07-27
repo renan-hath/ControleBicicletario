@@ -2,7 +2,7 @@ package externo.servicos;
 
 public class EnviarEmailServico
 {
-    public EnviarEmailServico() {}
+    private EnviarEmailServico() {}
 
 
     /* Método falso do microsserviço Externo */

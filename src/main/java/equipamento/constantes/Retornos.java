@@ -2,7 +2,7 @@ package equipamento.constantes;
 
 public class Retornos
 {
-    public Retornos() {}
+    private Retornos() {}
 
 
     public static final String DADOS_CADASTRADOS = "Dados cadastrados";

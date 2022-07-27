@@ -72,7 +72,7 @@ public class BicicletaControle
         Bicicleta bicicleta = BicicletaServico.getBicicleta(tranca_e_Bicicleta[1]);
         bicicleta.setStatus(Status.Bicicleta.NOVA);
 
-        if (tranca != null && bicicleta != null)
+        if (tranca != null)
         {
             if (BicicletaServico.validaStatusTrancaBicicleta(tranca, bicicleta))
             {

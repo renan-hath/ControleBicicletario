@@ -10,7 +10,7 @@ import java.util.Map;
 
 public class FuncoesJson
 {
-    public FuncoesJson() {}
+    private FuncoesJson() {}
 
 
     public static String serializarJson(Map<String, String> itens)
