@@ -2,6 +2,9 @@ package equipamento.constantes;
 
 public class Endpoints
 {
+    public Endpoints () {}
+
+
     public static final String BICICLETA = "bicicleta/";
     public static final String BICICLETA_ID = "bicicleta/{id}";
 

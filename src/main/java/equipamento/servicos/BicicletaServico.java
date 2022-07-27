@@ -4,6 +4,7 @@ import aluguel.servicos.DevolucaoServico;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import equipamento.constantes.FormatoDados;
+import equipamento.constantes.Mocks;
 import equipamento.constantes.Status;
 import equipamento.entidades.Bicicleta;
 import equipamento.entidades.Totem;
@@ -181,8 +182,8 @@ public class BicicletaServico
     {
         deleteBicicletas();
 
-        Bicicleta bicicleta_mock = new Bicicleta("marca mockada", "modelo mockado",
-                                                   "1000", 9999);
+        Bicicleta bicicleta_mock = new Bicicleta(Mocks.BICICLETA_MARCA, Mocks.BICICLETA_MODELO,
+                Mocks.BICICLETA_ANO, 9999);
         bicicleta_mock.setStatus(Status.Bicicleta.APOSENTADA);
         bicicletas.add(bicicleta_mock);
 
@@ -191,16 +192,16 @@ public class BicicletaServico
 
     public static String getTrancaBicicleta_mock()
     {
-        Bicicleta bicicleta_mock = new Bicicleta("marca mockada", "modelo mockado",
-                "1000", 9999);
+        Bicicleta bicicleta_mock = new Bicicleta(Mocks.BICICLETA_MARCA, Mocks.BICICLETA_MODELO,
+                Mocks.BICICLETA_ANO, 9999);
         bicicletas.add(bicicleta_mock);
 
-        Tranca tranca_mock = new Tranca(8888, "coordenadas mockadas", "1000",
-                                        "modelo mockado");
+        Tranca tranca_mock = new Tranca(8888, Mocks.BICICLETA_LOCALIZACAO, Mocks.BICICLETA_ANO,
+                Mocks.BICICLETA_MODELO);
         tranca_mock.setStatus(Status.Tranca.LIVRE);
         TrancaServico.postTranca(tranca_mock);
 
-        Totem totem_mock = new Totem("coordenadas mockadas");
+        Totem totem_mock = new Totem(Mocks.BICICLETA_LOCALIZACAO);
         totem_mock.addTranca(tranca_mock);
         TotemServico.postTotem(totem_mock);
 
@@ -218,15 +219,15 @@ public class BicicletaServico
         TrancaServico.deleteTrancas();
         TotemServico.deleteTotens();
 
-        Bicicleta bicicleta_mock = new Bicicleta("marca mockada", "modelo mockado",
-                                                   "2000", 9999);
+        Bicicleta bicicleta_mock = new Bicicleta(Mocks.BICICLETA_MARCA, Mocks.BICICLETA_MODELO,
+                Mocks.BICICLETA_ANO, 9999);
         bicicletas.add(bicicleta_mock);
 
-        Tranca tranca_mock = new Tranca(8888, "coordenadas mockadas", "1000",
-                                 "modelo mockado");
+        Tranca tranca_mock = new Tranca(8888, Mocks.BICICLETA_LOCALIZACAO, Mocks.BICICLETA_ANO,
+                Mocks.BICICLETA_MODELO);
         tranca_mock.setBicicleta(bicicleta_mock.getId());
         TrancaServico.postTranca(tranca_mock);
-        Totem totem_mock = new Totem("coordenadas mockadas");
+        Totem totem_mock = new Totem(Mocks.BICICLETA_LOCALIZACAO);
         totem_mock.addBicicleta(bicicleta_mock);
         totem_mock.addTranca(tranca_mock);
         TotemServico.postTotem(totem_mock);

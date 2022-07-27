@@ -10,6 +10,9 @@ import java.util.Map;
 
 public class FuncoesJson
 {
+    public FuncoesJson() {}
+
+
     public static String serializarJson(Map<String, String> itens)
     {
         Gson serializador = new GsonBuilder().setPrettyPrinting().create();

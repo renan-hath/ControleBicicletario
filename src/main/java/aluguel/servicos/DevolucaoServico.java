@@ -4,6 +4,9 @@ import equipamento.constantes.Retornos;
 
 public class DevolucaoServico
 {
+    public DevolucaoServico() {}
+
+
     /* Método falso do microsserviço Aluguel */
     public static String postDevolucao(String body)
     {

@@ -2,20 +2,28 @@ package externo.servicos;
 
 public class EnviarEmailServico
 {
+    public EnviarEmailServico() {}
+
+
     /* Método falso do microsserviço Externo */
     public static String notificarViaEmail(String bodyEmail)
     {
+        String body = bodyEmail;
         String response;
 
         // JSON de body do e-mail recebido é deserializado.
-        // É verificado formato do dado de e-mail recebido no body.
-        // Se é formato inválido:
-        response = "E-mail com formato inválido";
-        // Se não, é verificado se e-mail existe.
-        // Se e-mail não existe:
-        response = "E-mail não existe";
-        // Se e-mail existe, é realizado o envio:
-        response = "Externo solicitado";
+        if (body.contains("dados válidos")) // Se é formato válido:
+        {
+            // É verificado se e-mail existe. Se e-mail existe:
+            if (body.contains("e-mail válido"))
+                response = "Externo solicitado";
+            else
+                response = "E-mail não existe";
+        }
+        else
+        {
+            response = "422";
+        }
 
         return response;
     }
