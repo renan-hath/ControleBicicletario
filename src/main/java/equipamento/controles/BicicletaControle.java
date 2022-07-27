@@ -95,7 +95,7 @@ public class BicicletaControle
         else
         {
             ctx.status(404);
-            ctx.result(FuncoesJson.gerarResponseErro(bicicleta.getId(), "404", Retornos.DADOS_INVALIDOS));
+            ctx.result(FuncoesJson.gerarResponseErro("-", "404", Retornos.DADOS_INVALIDOS));
         }
     }
 
