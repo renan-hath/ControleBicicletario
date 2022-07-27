@@ -52,16 +52,5 @@ public class Aplicacao
     {
         this.app.stop();
     }
-
-    // Método Javalin para ouvir na porta correta
-    public static int getHerokuAssignedPort() {
-        String herokuPort = System.getenv("PORT");
-
-        if (herokuPort != null) {
-            return Integer.parseInt(herokuPort);
-        }
-
-        return 7000;
-    }
     //endregion Métodos da aplicação
 }
