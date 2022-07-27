@@ -122,14 +122,14 @@ public class BicicletaControle
             else
             {
                 ctx.status(422);
-                ctx.result(FuncoesJson.gerarResponseErro(bicicleta.getId(), "422",
+                ctx.result(FuncoesJson.gerarResponseErro("-", "422",
                         Retornos.NAO_ENCONTRADO + "ou não precisa de reparo"));
             }
         }
         else
         {
             ctx.status(400);
-            ctx.result(FuncoesJson.gerarResponseErro(bicicleta.getId(), "404", Retornos.NAO_ENCONTRADO));
+            ctx.result(FuncoesJson.gerarResponseErro("-", "404", Retornos.NAO_ENCONTRADO));
         }
     }
 
