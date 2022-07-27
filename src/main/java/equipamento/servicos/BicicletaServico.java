@@ -182,7 +182,7 @@ public class BicicletaServico
         deleteBicicletas();
 
         Bicicleta bicicleta_mock = new Bicicleta("marca mockada", "modelo mockado",
-                                                   "ano mockado", 9999);
+                                                   "1000", 9999);
         bicicleta_mock.setStatus(Status.Bicicleta.APOSENTADA);
         bicicletas.add(bicicleta_mock);
 
@@ -192,7 +192,7 @@ public class BicicletaServico
     public static String getTrancaBicicleta_mock()
     {
         Bicicleta bicicleta_mock = new Bicicleta("marca mockada", "modelo mockado",
-                "ano mockado", 9999);
+                "1000", 9999);
         bicicletas.add(bicicleta_mock);
 
         Tranca tranca_mock = new Tranca(8888, "coordenadas mockadas", "1000",
@@ -219,7 +219,7 @@ public class BicicletaServico
         TotemServico.deleteTotens();
 
         Bicicleta bicicleta_mock = new Bicicleta("marca mockada", "modelo mockado",
-                                                   "ano mockado", 9999);
+                                                   "2000", 9999);
         bicicletas.add(bicicleta_mock);
 
         Tranca tranca_mock = new Tranca(8888, "coordenadas mockadas", "1000",

@@ -142,17 +142,17 @@ public class BicicletaControle
 
         if (bicicleta != null)
         {
-            if (statusBicicleta == "DISPONIVEL")
+            if (statusBicicleta.equals("DISPONIVEL"))
                 bicicleta.setStatus(Status.Bicicleta.DISPONIVEL);
-            else if (statusBicicleta == "EM_USO")
+            else if (statusBicicleta.equals("EM_USO"))
                 bicicleta.setStatus(Status.Bicicleta.EM_USO);
-            else if (statusBicicleta == "APOSENTADA")
+            else if (statusBicicleta.equals("APOSENTADA"))
                 bicicleta.setStatus(Status.Bicicleta.APOSENTADA);
-            else if (statusBicicleta == "REPARO_SOLICITADO")
+            else if (statusBicicleta.equals("REPARO_SOLICITADO"))
                 bicicleta.setStatus(Status.Bicicleta.REPARO_SOLICITADO);
-            else if (statusBicicleta == "EM_REPARO")
+            else if (statusBicicleta.equals("EM_REPARO"))
                 bicicleta.setStatus(Status.Bicicleta.EM_REPARO);
-            else if (statusBicicleta == "EXCLUIDA")
+            else if (statusBicicleta.equals("EXCLUIDA"))
                 bicicleta.setStatus(Status.Bicicleta.EXCLUIDA);
             else
                 statusBicicletaAusente = true;

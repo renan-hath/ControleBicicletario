@@ -43,7 +43,7 @@ public class Testes
     void getBicicletas_test()
     {
         HttpResponse<JsonNode> response = Unirest.get(Endpoints.LOCALHOST + Endpoints.BICICLETA)
-                .header("accept", "application/json").asJson();
+                                                 .header("accept", "application/json").asJson();
 
         assertEquals(200, response.getStatus());
     }
@@ -53,7 +53,7 @@ public class Testes
     {
         String idBicicleta = ((Bicicleta) BicicletaServico.adicionarMock("bicicleta")).getId();
         HttpResponse<JsonNode> response = Unirest.get(Endpoints.LOCALHOST + Endpoints.BICICLETA + idBicicleta)
-                .asJson();
+                                                 .asJson();
 
         assertEquals(200, response.getStatus());
     }
@@ -62,7 +62,7 @@ public class Testes
     void getBicicleta_testErro()
     {
         HttpResponse<JsonNode> response = Unirest.get(Endpoints.LOCALHOST + Endpoints.BICICLETA + "/8888888")
-                .header("accept", "application/json").asJson();
+                                                 .header("accept", "application/json").asJson();
 
         assertEquals(404, response.getStatus());
     }
@@ -74,7 +74,7 @@ public class Testes
     {
         Bicicleta bicicleta = new Bicicleta("Marca", "M0D3L0", "2022", 5);
         HttpResponse<JsonNode> response = Unirest.post(Endpoints.LOCALHOST + Endpoints.BICICLETA)
-                .body(bicicleta).asJson();
+                                                 .body(bicicleta).asJson();
 
         assertEquals(200, response.getStatus());
     }
@@ -84,7 +84,7 @@ public class Testes
     {
         Bicicleta bicicleta = new Bicicleta("Marca", "M0D3L0", "ZZZZ", 5);
         HttpResponse<JsonNode> response = Unirest.post(Endpoints.LOCALHOST + Endpoints.BICICLETA)
-                .body(bicicleta).asJson();
+                                                 .body(bicicleta).asJson();
 
         assertEquals(422, response.getStatus());
     }
@@ -93,8 +93,8 @@ public class Testes
     void postBicicleta_IntegrarNaRede_test()
     {
         String tranca_e_Bicicleta = BicicletaServico.getTrancaBicicleta_mock();
-        HttpResponse<JsonNode> response = Unirest.post(Endpoints.LOCALHOST + Endpoints.BICICLETA + "/integrarNaRede")
-                .body(tranca_e_Bicicleta).asJson();
+        HttpResponse<JsonNode> response = Unirest.post(Endpoints.LOCALHOST + Endpoints.BICICLETA + "integrarNaRede/")
+                                                 .body(tranca_e_Bicicleta).asJson();
 
         assertEquals(200, response.getStatus());
     }
@@ -102,14 +102,14 @@ public class Testes
     @Test // 7 - POST Bicicleta_IntegrarNaRede (Erro)
     void postBicicleta_IntegrarNaRede_testErro()
     {
-        HttpResponse<JsonNode> response = Unirest.post(Endpoints.LOCALHOST + Endpoints.BICICLETA + "/integrarNaRede")
-                .body("{" +
-                        "\"idTranca\":\"6417b751-ad3a-4bcd-b4bc-1bb5fc9850b0\"" +
-                        "\"idBicicleta\":\"614e3884-e95a-4b52-97f1-f9600e6723a7\"" +
-                        "}")
-                .asJson();
+        HttpResponse<JsonNode> response = Unirest.post(Endpoints.LOCALHOST + Endpoints.BICICLETA + "integrarNaRede/")
+                                                 .body("{" +
+                                                              "\"idTranca\":\"6417b751-ad3a-4bcd-b4bc-1bb5fc9850b0\"" +
+                                                              "\"idBicicleta\":\"614e3884-e95a-4b52-97f1-f9600e6723a7\"" +
+                                                          "}")
+                                                 .asJson();
 
-        assertEquals(404, response.getStatus());
+        assertEquals(500, response.getStatus());
     }
 
     @Test // 8 - POST Bicicleta Status
@@ -118,10 +118,11 @@ public class Testes
         Bicicleta bicicleta = BicicletaServico.getBicicleta_mock();
         String[] statusBicicleta = {"DISPONIVEL", "EM_USO", "NOVA", "APOSENTADA", "REPARO_SOLICITADO", "EM_REPARO", "EXCLUIDA"};
 
-        for (int i = 0; i < statusBicicleta.length; i++) {
-            HttpResponse<JsonNode> response = Unirest.get(Endpoints.LOCALHOST + Endpoints.BICICLETA +
-                            bicicleta.getId() + "/status/" + statusBicicleta[i])
-                    .asJson();
+        for (int i = 0; i < statusBicicleta.length; i++)
+        {
+            HttpResponse<JsonNode> response = Unirest.post(Endpoints.LOCALHOST + Endpoints.BICICLETA +
+                                                          bicicleta.getId() + "/status/" + statusBicicleta[i])
+                                                     .asJson();
 
             assertEquals(200, response.getStatus());
         }
@@ -132,8 +133,8 @@ public class Testes
     {
         Bicicleta bicicleta = BicicletaServico.getBicicleta_mock();
         HttpResponse<JsonNode> response = Unirest.post(Endpoints.LOCALHOST + Endpoints.BICICLETA +
-                        bicicleta.getId() + "/status/quebrada")
-                .asJson();
+                                                       bicicleta.getId() + "/status/quebrada")
+                                                 .asJson();
 
         assertEquals(422, response.getStatus());
     }
@@ -142,8 +143,8 @@ public class Testes
     void postBicicletaStatus_idAleatorio_testErro()
     {
         HttpResponse<JsonNode> response = Unirest.post(Endpoints.LOCALHOST + Endpoints.BICICLETA + UUID.randomUUID() +
-                        "/status/disponivel")
-                .asJson();
+                                                       "/status/disponivel")
+                                                 .asJson();
 
         assertEquals(404, response.getStatus());
     }
@@ -155,10 +156,10 @@ public class Testes
     {
         Bicicleta bicicleta = (Bicicleta) BicicletaServico.adicionarMock("bicicleta");
         HttpResponse<String> response = Unirest.put(Endpoints.LOCALHOST + Endpoints.BICICLETA + bicicleta.getId())
-                .body("{" +
-                        "\"ano\":\"2017\"" +
-                        "}")
-                .asString();
+                                               .body("{" +
+                                                            "\"ano\":\"2017\"" +
+                                                        "}")
+                                               .asString();
 
         assertEquals(200, response.getStatus());
     }
@@ -170,7 +171,7 @@ public class Testes
     {
         Bicicleta bicicleta = BicicletaServico.getBicicleta_mock();
         HttpResponse<String> response = Unirest.delete(Endpoints.LOCALHOST + Endpoints.BICICLETA + bicicleta.getId())
-                .asString();
+                                               .asString();
 
         assertEquals(200, response.getStatus());
     }
@@ -180,7 +181,7 @@ public class Testes
     {
         Bicicleta bicicleta = (Bicicleta) BicicletaServico.adicionarMock("bicicleta");
         HttpResponse<String> response = Unirest.delete(Endpoints.LOCALHOST + Endpoints.BICICLETA + bicicleta.getId())
-                .asString();
+                                               .asString();
 
         assertEquals(403, response.getStatus());
     }
@@ -191,7 +192,7 @@ public class Testes
         Bicicleta bicicleta = (Bicicleta) BicicletaServico.adicionarMock("bicicleta");
         bicicleta.setStatus(Status.Bicicleta.EM_USO);
         HttpResponse<String> response = Unirest.delete(Endpoints.LOCALHOST + Endpoints.BICICLETA + bicicleta.getId())
-                .asString();
+                                               .asString();
 
         assertEquals(403, response.getStatus());
     }
@@ -206,7 +207,7 @@ public class Testes
     void getTrancas_testErro()
     {
         HttpResponse<JsonNode> response = Unirest.get(Endpoints.LOCALHOST + Endpoints.TRANCA)
-                .header("accept", "application/json").asJson();
+                                                 .header("accept", "application/json").asJson();
 
         assertEquals(200, response.getStatus());
     }
@@ -216,7 +217,7 @@ public class Testes
     {
         String idTranca = ((Tranca) BicicletaServico.adicionarMock("tranca")).getId();
         HttpResponse<JsonNode> response = Unirest.get(Endpoints.LOCALHOST + Endpoints.TRANCA + idTranca)
-                .asJson();
+                                                 .asJson();
 
         assertEquals(200, response.getStatus());
     }
@@ -225,7 +226,7 @@ public class Testes
     void getTranca_testErro()
     {
         HttpResponse<JsonNode> response = Unirest.get(Endpoints.LOCALHOST + Endpoints.TRANCA + "/80802020")
-                .asJson();
+                                                 .asJson();
 
         assertEquals(404, response.getStatus());
     }
@@ -233,8 +234,8 @@ public class Testes
     @Test // 18 - GET Bicicleta Da Tranca
     void getBicicletaDaTranca_test() {
         Tranca tranca = (Tranca) BicicletaServico.adicionarMock("tranca");
-        HttpResponse<String> response = Unirest.get(Endpoints.LOCALHOST + Endpoints.TRANCA + tranca.getId() + Endpoints.BICICLETA)
-                .asString();
+        HttpResponse<String> response = Unirest.get(Endpoints.LOCALHOST + Endpoints.TRANCA + tranca.getId() + "/" + Endpoints.BICICLETA)
+                                               .asString();
 
         assertEquals(200, response.getStatus());
     }
@@ -242,7 +243,7 @@ public class Testes
     @Test // 19 - GET Bicicleta Da Tranca (Erro)
     void getBicicletaDaTranca_testErro() {
         HttpResponse<String> response = Unirest.get(Endpoints.LOCALHOST + Endpoints.TRANCA + UUID.randomUUID() + "/" + Endpoints.BICICLETA)
-                .asString();
+                                               .asString();
 
         assertEquals(422, response.getStatus());
     }
@@ -254,7 +255,7 @@ public class Testes
     {
         Tranca tranca = new Tranca (2, "Mockado", "2000", "Mockado");
         HttpResponse<JsonNode> response = Unirest.post(Endpoints.LOCALHOST + Endpoints.TRANCA)
-                .body(tranca).asJson();
+                                                 .body(tranca).asJson();
 
         assertEquals(200, response.getStatus());
     }
@@ -264,7 +265,7 @@ public class Testes
     {
         Tranca tranca = new Tranca (2, "Mockado", "ZZZZ", "Mockado");
         HttpResponse<JsonNode> response = Unirest.post(Endpoints.LOCALHOST + Endpoints.TRANCA)
-                .body(tranca).asJson();
+                                                 .body(tranca).asJson();
 
         assertEquals(422, response.getStatus());
     }
@@ -278,8 +279,8 @@ public class Testes
         for (int i = 0; i < statusTranca.length; i++)
         {
             HttpResponse<JsonNode> response = Unirest.post(Endpoints.LOCALHOST + Endpoints.TRANCA + tranca.getId() +
-                            "/status/" + statusTranca[i])
-                    .asJson();
+                                                           "/status/" + statusTranca[i])
+                                                     .asJson();
 
             assertEquals(200, response.getStatus());
         }
@@ -291,8 +292,8 @@ public class Testes
         Tranca tranca = TrancaServico.getTranca_mock();
 
         HttpResponse<JsonNode> response = Unirest.post(Endpoints.LOCALHOST + Endpoints.TRANCA + tranca.getId() +
-                        "/status/quebrada")
-                .asJson();
+                                                       "/status/quebrada")
+                                                 .asJson();
 
         assertEquals(422, response.getStatus());
     }
@@ -301,8 +302,8 @@ public class Testes
     void postTrancaStatus_idAleatorio_testErro()
     {
         HttpResponse<JsonNode> response = Unirest.post(Endpoints.LOCALHOST + Endpoints.TRANCA + UUID.randomUUID() +
-                        "/status/quebrada")
-                .asJson();
+                                                       "/status/quebrada")
+                                                 .asJson();
 
         assertEquals(404, response.getStatus());
     }
@@ -314,16 +315,14 @@ public class Testes
     {
         Tranca tranca = (Tranca) BicicletaServico.adicionarMock("tranca");
         HttpResponse<JsonNode> response = Unirest.put(Endpoints.LOCALHOST + Endpoints.TRANCA + tranca.getId())
-                .body("{" +
-                        "\"anoDeFabricacao\":\"1995\"" +
-                        "}")
-                .asJson();
+                                                 .body("{" +
+                                                                "\"anoDeFabricacao\":\"1995\"" +
+                                                          "}")
+                                                 .asJson();
 
         assertEquals(200, response.getStatus());
     }
     //endregion PUT
-
-    //endregion
 
     //region DELETE
     @Test // 26 - DELETE Tranca
@@ -348,6 +347,8 @@ public class Testes
     }
     //endregion DELETE
 
+    //endregion
+
     //region Totem
 
     //region GET
@@ -355,7 +356,7 @@ public class Testes
     void getTotens_test()
     {
         HttpResponse<JsonNode> response = Unirest.get(Endpoints.LOCALHOST + Endpoints.TOTEM)
-                .header("accept", "application/json").asJson();
+                                                 .header("accept", "application/json").asJson();
 
         assertEquals(200, response.getStatus());
     }
@@ -365,7 +366,7 @@ public class Testes
     {
         Totem totem = (Totem) BicicletaServico.adicionarMock("totem");
         HttpResponse<String> response = Unirest.get(Endpoints.LOCALHOST + Endpoints.TOTEM + totem.getId() + "/trancas")
-                .asString();
+                                               .asString();
 
         assertEquals(200, response.getStatus());
     }
@@ -375,7 +376,7 @@ public class Testes
     {
         Totem totem = (Totem) BicicletaServico.adicionarMock("totem");
         HttpResponse<String> response = Unirest.get(Endpoints.LOCALHOST + Endpoints.TOTEM + totem.getId() + "/bicicletas")
-                .asString();
+                                               .asString();
 
         assertEquals(200, response.getStatus());
     }
@@ -384,7 +385,7 @@ public class Testes
     void getBicicletasTotem_testErro()
     {
         HttpResponse<String> response = Unirest.get(Endpoints.LOCALHOST + Endpoints.TOTEM + UUID.randomUUID() + "/bicicletas")
-                .asString();
+                                               .asString();
 
         assertEquals(404, response.getStatus());
     }
@@ -396,7 +397,7 @@ public class Testes
     {
         Totem totem = new Totem("totemMockado");
         HttpResponse<JsonNode> response = Unirest.post(Endpoints.LOCALHOST + Endpoints.TOTEM)
-                .body(totem).asJson();
+                                                 .body(totem).asJson();
 
         assertEquals(200, response.getStatus());
     }
@@ -408,10 +409,10 @@ public class Testes
     {
         Totem totem = (Totem) BicicletaServico.adicionarMock("totem");
         HttpResponse<String> response = Unirest.put(Endpoints.LOCALHOST + Endpoints.TOTEM + totem.getId())
-                .body("{" +
-                        "\"localizacao\":\"coordenadasMockadas\"" +
-                        "}")
-                .asString();
+                                               .body("{" +
+                                                          "\"localizacao\":\"coordenadasMockadas\"" +
+                                                        "}")
+                                               .asString();
 
         assertEquals(200, response.getStatus());
     }
@@ -424,10 +425,10 @@ public class Testes
         for (int i = 0; i < objetos.length; i++)
         {
             HttpResponse<String> response = Unirest.put(Endpoints.LOCALHOST + objetos[i] + "/" + UUID.randomUUID())
-                    .body("{" +
-                            "\"localizacao\":\"coordenadasMockadas\"" +
-                            "}")
-                    .asString();
+                                                   .body("{" +
+                                                                "\"localizacao\":\"coordenadasMockadas\"" +
+                                                            "}")
+                                                   .asString();
 
             assertEquals(404, response.getStatus());
         }
@@ -440,7 +441,7 @@ public class Testes
     {
         Totem totem = TotemServico.getTotem_mock();
         HttpResponse<String> response = Unirest.delete(Endpoints.LOCALHOST + Endpoints.TOTEM + totem.getId())
-                .asString();
+                                               .asString();
 
         assertEquals(200, response.getStatus());
     }
@@ -453,7 +454,7 @@ public class Testes
         totem.addTranca(tranca);
 
         HttpResponse<String> response = Unirest.delete(Endpoints.LOCALHOST + Endpoints.TOTEM + totem.getId())
-                .asString();
+                                               .asString();
 
         assertEquals(403, response.getStatus());
     }
@@ -469,7 +470,7 @@ public class Testes
 
         for (int i = 0; i < objetos.length; i++) {
             HttpResponse<String> response = Unirest.delete(Endpoints.LOCALHOST + objetos[i] + "/" + UUID.randomUUID())
-                    .asString();
+                                                   .asString();
 
             assertEquals(404, response.getStatus());
         }

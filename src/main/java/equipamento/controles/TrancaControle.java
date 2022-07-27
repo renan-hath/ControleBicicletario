@@ -161,19 +161,19 @@ public class TrancaControle
 
         if (tranca != null)
         {
-            if (statusTranca == "LIVRE")
+            if (statusTranca.equals("LIVRE"))
                 tranca.setStatus(Status.Tranca.LIVRE);
-            else if (statusTranca == "OCUPADA")
+            else if (statusTranca.equals("OCUPADA"))
                 tranca.setStatus(Status.Tranca.OCUPADA);
-            else if (statusTranca == "NOVA")
+            else if (statusTranca.equals("NOVA"))
                 tranca.setStatus(Status.Tranca.NOVA);
-            else if (statusTranca == "APOSENTADA")
+            else if (statusTranca.equals("APOSENTADA"))
                 tranca.setStatus(Status.Tranca.APOSENTADA);
-            else if (statusTranca == "REPARO_SOLICITADO")
+            else if (statusTranca.equals("REPARO_SOLICITADO"))
                 tranca.setStatus(Status.Tranca.REPARO_SOLICITADO);
-            else if (statusTranca == "EM_REPARO")
+            else if (statusTranca.equals("EM_REPARO"))
                 tranca.setStatus(Status.Tranca.EM_REPARO);
-            else if (statusTranca == "EXCLUIDA")
+            else if (statusTranca.equals("EXCLUIDA"))
                 tranca.setStatus(Status.Tranca.EXCLUIDA);
             else
                 statusTrancaAusente = true;
