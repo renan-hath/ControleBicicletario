@@ -100,7 +100,7 @@
                     <appName>pm-controlebicicletario</appName>
                     <processTypes>
                         <!-- Tell Heroku how to launch your application -->
-                        <web>web: java $JAVA_OPTS -cp target/classes:target/dependency/* controlebicicletario.Main</web>
+                        <web>web: java $JAVA_OPTS -cp target/classes:target/dependency/* Main</web>
                     </processTypes>
                 </configuration>
             </plugin>
@@ -122,7 +122,7 @@
                     </descriptorRefs>
                     <archive>
                         <manifest>
-                            <mainClass>controlebicicletario.Main</mainClass>
+                            <mainClass>Main</mainClass>
                         </manifest>
                     </archive>
                 </configuration>
