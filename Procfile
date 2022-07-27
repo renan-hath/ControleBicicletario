@@ -1,1 +1,1 @@
-web: java $JAVA_OPTS -cp target/classes:target/dependency/* Main
+web: java $JAVA_OPTS -jar -Dspring.profiles.active=prod target/dependency/Main.java --port $PORT target/*.war
