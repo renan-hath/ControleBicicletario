@@ -51,7 +51,7 @@ public class TrancaControle
 
         if (tranca != null)
         {
-            Bicicleta bicicleta = BicicletaServico.getBicicletaDaTranca(tranca.getBicicleta());
+            Bicicleta bicicleta = BicicletaServico.getBicicletaDaTranca(tranca.getIdBicicleta());
 
             if (bicicleta != null)
             {
@@ -124,7 +124,7 @@ public class TrancaControle
 
         if (tranca != null)
         {
-            if (tranca.getBicicleta() != null)
+            if (tranca.getIdBicicleta() != null)
             {
                 if (tranca.getStatus().equals(Status.Tranca.REPARO_SOLICITADO))
                 {
@@ -228,7 +228,7 @@ public class TrancaControle
 
         if (tranca != null)
         {
-            if (tranca.getBicicleta() == null)
+            if (tranca.getIdBicicleta() == null)
             {
                 TrancaServico.deleteTranca(tranca);
 

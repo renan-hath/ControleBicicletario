@@ -108,7 +108,7 @@ public class BicicletaControle
         if (tranca != null && bicicleta != null)
         {
             if (bicicleta.getStatus().equals(Status.Bicicleta.REPARO_SOLICITADO)
-                    && tranca.getBicicleta().equals(bicicleta.getId()))
+                    && tranca.getIdBicicleta().equals(bicicleta.getId()))
             {
                 tranca.setStatus(Status.Tranca.LIVRE);
                 tranca.setBicicleta(null);
@@ -205,7 +205,7 @@ public class BicicletaControle
 
         if (bicicleta != null)
         {
-            if (!TrancaServico.trancaPossuiBicicleta(idBicicleta))
+            if (TrancaServico.trancaPossuiBicicleta(idBicicleta))
             {
                 if (bicicleta.getStatus().equals(Status.Bicicleta.APOSENTADA))
                 {
@@ -224,7 +224,7 @@ public class BicicletaControle
             else
             {
                 ctx.status(403);
-                ctx.result(FuncoesJson.gerarResponseErro(idBicicleta, "403", "Bicicleta em tranca"));
+                ctx.result(FuncoesJson.gerarResponseErro(idBicicleta, "403", "Bicicleta sem tranca"));
             }
         }
         else

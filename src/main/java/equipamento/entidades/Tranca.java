@@ -38,14 +38,14 @@ public class Tranca
         this.id = id;
     }
 
-    public String getBicicleta()
+    public String getIdBicicleta()
     {
         return bicicleta;
     }
 
-    public void setBicicleta(String bicicleta)
+    public void setBicicleta(String idBicicleta)
     {
-        this.bicicleta = bicicleta;
+        this.bicicleta = idBicicleta;
     }
 
     public Integer getNumero()

@@ -104,8 +104,8 @@ public class Testes
     {
         HttpResponse<JsonNode> response = Unirest.post(Endpoints.LOCALHOST + Endpoints.BICICLETA + "integrarNaRede/")
                                                  .body("{" +
-                                                              "\"idTranca\":\"6417b751-ad3a-4bcd-b4bc-1bb5fc9850b0\"" +
-                                                              "\"idBicicleta\":\"614e3884-e95a-4b52-97f1-f9600e6723a7\"" +
+                                                              "\"idTranca\":\"idInexistente\"" +
+                                                              "\"idBicicleta\":\"outraIdInexistente\"" +
                                                           "}")
                                                  .asJson();
 
@@ -116,7 +116,7 @@ public class Testes
     void postBicicletaStatus_test()
     {
         Bicicleta bicicleta = BicicletaServico.getBicicleta_mock();
-        String[] statusBicicleta = {"DISPONIVEL", "EM_USO", "NOVA", "APOSENTADA", "REPARO_SOLICITADO", "EM_REPARO", "EXCLUIDA"};
+        String[] statusBicicleta = {"DISPONIVEL", "EM_USO", "APOSENTADA", "REPARO_SOLICITADO", "EM_REPARO", "EXCLUIDA"};
 
         for (int i = 0; i < statusBicicleta.length; i++)
         {
@@ -170,6 +170,9 @@ public class Testes
     void deleteBicicleta_test()
     {
         Bicicleta bicicleta = BicicletaServico.getBicicleta_mock();
+        Tranca tranca = TrancaServico.getTranca_mock();
+        tranca.setBicicleta(bicicleta.getId());
+
         HttpResponse<String> response = Unirest.delete(Endpoints.LOCALHOST + Endpoints.BICICLETA + bicicleta.getId())
                                                .asString();
 
@@ -466,7 +469,7 @@ public class Testes
     @Test // 37 - DELETE Objeto (Erro)
     void deleteObjeto_testErro()
     {
-        String[] objetos = {"bicicleta", "tranca", "totem"};
+        String[] objetos = {"bicicleta", "totem"};
 
         for (int i = 0; i < objetos.length; i++) {
             HttpResponse<String> response = Unirest.delete(Endpoints.LOCALHOST + objetos[i] + "/" + UUID.randomUUID())

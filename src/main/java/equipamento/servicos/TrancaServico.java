@@ -29,15 +29,16 @@ public class TrancaServico
 
     public static Tranca getTranca(String idTranca)
     {
-        if (FormatoDados.ID_ENTIDADE.matcher(idTranca).matches())
+        if (trancas != null)
         {
-            Tranca trancaProcurada = trancas.stream().filter(tranca ->
-                                                      idTranca.equals(tranca.getId()))
-                                                     .findAny().orElse(null);
-            return trancaProcurada;
+            for (Tranca tranca : trancas)
+            {
+                if (tranca.getId().equals(idTranca))
+                    return tranca;
+            }
         }
-        else
-            return null;
+
+        return null;
     }
 
     public static Tranca getTranca(int indice)
@@ -110,11 +111,11 @@ public class TrancaServico
     //region DELETE Tranca
     public static void deleteTranca(Tranca tranca)
     {
-        for (int i = 0; i < trancas.size(); i++)
-        {
-            if (trancas.get(i).getId().equals(tranca.getId()))
-            {
-                trancas.get(i).setStatus(Status.Tranca.EXCLUIDA);
+        if (trancas != null) {
+            for (int i = 0; i < trancas.size(); i++) {
+                if (trancas.get(i).getId().equals(tranca.getId())) {
+                    trancas.get(i).setStatus(Status.Tranca.EXCLUIDA);
+                }
             }
         }
     }
@@ -147,7 +148,7 @@ public class TrancaServico
     {
         for (int i = 0; i < trancas.size(); i++)
         {
-            if (trancas.get(i).getBicicleta().equals(idBicicleta))
+            if (trancas.get(i).getIdBicicleta().equals(idBicicleta))
             {
                 return true;
             }
