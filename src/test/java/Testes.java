@@ -310,10 +310,20 @@ public class Testes
 
         assertEquals(404, response.getStatus());
     }
+
+    @Test // 25 - POST Tranca_IntegrarNaRede
+    void postTranca_IntegrarNaRede_test()
+    {
+        String tranca_e_Totem = TotemServico.getTrancaTotem_mock();
+        HttpResponse<JsonNode> response = Unirest.post(Endpoints.LOCALHOST + Endpoints.TRANCA + "integrarNaRede/")
+                .body(tranca_e_Totem).asJson();
+
+        assertEquals(200, response.getStatus());
+    }
     //endregion POST
 
     //region PUT
-    @Test // 25 - PUT Tranca
+    @Test // 26 - PUT Tranca
     void putTranca_test()
     {
         Tranca tranca = (Tranca) BicicletaServico.adicionarMock("tranca");
@@ -328,7 +338,7 @@ public class Testes
     //endregion PUT
 
     //region DELETE
-    @Test // 26 - DELETE Tranca
+    @Test // 27 - DELETE Tranca
     void deleteTranca_test()
     {
         Tranca tranca = TrancaServico.getTranca_mock();
@@ -338,7 +348,7 @@ public class Testes
         assertEquals(200, response.getStatus());
     }
 
-    @Test // 27 - DELETE Tranca (Erro)
+    @Test // 28 - DELETE Tranca (Erro)
     void deleteTranca_testErro()
     {
         Tranca tranca = TrancaServico.getTranca_mock();
@@ -355,7 +365,7 @@ public class Testes
     //region Totem
 
     //region GET
-    @Test // 28 - GET Totens
+    @Test // 29 - GET Totens
     void getTotens_test()
     {
         HttpResponse<JsonNode> response = Unirest.get(Endpoints.LOCALHOST + Endpoints.TOTEM)
@@ -364,7 +374,7 @@ public class Testes
         assertEquals(200, response.getStatus());
     }
 
-    @Test // 29 - GET Trancas Totem
+    @Test // 30 - GET Trancas Totem
     void getTrancasTotem_test()
     {
         Totem totem = (Totem) BicicletaServico.adicionarMock("totem");
@@ -374,7 +384,7 @@ public class Testes
         assertEquals(200, response.getStatus());
     }
 
-    @Test // 30 - GET Bicicletas Totem
+    @Test // 31 - GET Bicicletas Totem
     void getBicicletasTotem_test()
     {
         Totem totem = (Totem) BicicletaServico.adicionarMock("totem");
@@ -384,7 +394,7 @@ public class Testes
         assertEquals(200, response.getStatus());
     }
 
-    @Test // 31 - GET Bicicletas Totem (Erro)
+    @Test // 32 - GET Bicicletas Totem (Erro)
     void getBicicletasTotem_testErro()
     {
         HttpResponse<String> response = Unirest.get(Endpoints.LOCALHOST + Endpoints.TOTEM + UUID.randomUUID() + "/bicicletas")
@@ -395,7 +405,7 @@ public class Testes
     //endregion GET
 
     //region POST
-    @Test // 32 - POST Totem
+    @Test // 33 - POST Totem
     void postTotem_test()
     {
         Totem totem = new Totem("totemMockado");
@@ -407,7 +417,7 @@ public class Testes
     //endregion POST
 
     //region PUT
-    @Test // 33 - PUT Totem
+    @Test // 34 - PUT Totem
     void putTotem_test()
     {
         Totem totem = (Totem) BicicletaServico.adicionarMock("totem");
@@ -420,7 +430,7 @@ public class Testes
         assertEquals(200, response.getStatus());
     }
 
-    @Test // 34 - PUT Totem (Erro)
+    @Test // 35 - PUT Totem (Erro)
     void putTotem_testErro()
     {
         String[] objetos = {"bicicleta", "tranca", "totem"};
@@ -439,7 +449,7 @@ public class Testes
     //endregion PUT
 
     //region DELETE
-    @Test // 35 - DELETE Totem
+    @Test // 36 - DELETE Totem
     void deleteTotem_test()
     {
         Totem totem = TotemServico.getTotem_mock();
@@ -449,7 +459,7 @@ public class Testes
         assertEquals(200, response.getStatus());
     }
 
-    @Test // 36 - DELETE Totem (Erro)
+    @Test // 37 - DELETE Totem (Erro)
     void deleteTotem_testErro()
     {
         Totem totem = TotemServico.getTotem_mock();
@@ -466,7 +476,7 @@ public class Testes
     //endregion Totem
 
     //region Objeto
-    @Test // 37 - DELETE Objeto (Erro)
+    @Test // 38 - DELETE Objeto (Erro)
     void deleteObjeto_testErro()
     {
         String[] objetos = {"bicicleta", "totem"};

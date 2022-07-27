@@ -3,6 +3,8 @@ package equipamento.servicos;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import equipamento.constantes.FormatoDados;
+import equipamento.constantes.Mocks;
+import equipamento.constantes.Status;
 import equipamento.entidades.Bicicleta;
 import equipamento.entidades.Totem;
 import equipamento.entidades.Tranca;
@@ -234,10 +236,27 @@ public class TotemServico
     {
         deleteTotens();
 
-        Totem totem_mock = new Totem("coordenadas mockadas");
+        Totem totem_mock = new Totem(Mocks.LOCALIZACAO);
         postTotem(totem_mock);
 
         return totem_mock;
+    }
+
+    public static String getTrancaTotem_mock()
+    {
+        Totem totem_mock = getTotem_mock();
+        Tranca tranca_mock = TrancaServico.getTranca_mock();
+        tranca_mock.setStatus(Status.Tranca.LIVRE);
+
+        totem_mock.addTranca(tranca_mock);
+        TotemServico.postTotem(totem_mock);
+
+        Map<String, String> itens = new LinkedHashMap<>();
+        itens.put("idTranca", tranca_mock.getId());
+        itens.put("idTotem", totem_mock.getId());
+
+        String response = FuncoesJson.serializarJson(itens);
+        return response;
     }
     //endregion Mocks
 

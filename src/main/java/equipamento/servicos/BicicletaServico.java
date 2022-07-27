@@ -196,12 +196,12 @@ public class BicicletaServico
                 Mocks.BICICLETA_ANO, 9999);
         bicicletas.add(bicicleta_mock);
 
-        Tranca tranca_mock = new Tranca(8888, Mocks.BICICLETA_LOCALIZACAO, Mocks.BICICLETA_ANO,
+        Tranca tranca_mock = new Tranca(8888, Mocks.LOCALIZACAO, Mocks.BICICLETA_ANO,
                 Mocks.BICICLETA_MODELO);
         tranca_mock.setStatus(Status.Tranca.LIVRE);
         TrancaServico.postTranca(tranca_mock);
 
-        Totem totem_mock = new Totem(Mocks.BICICLETA_LOCALIZACAO);
+        Totem totem_mock = new Totem(Mocks.LOCALIZACAO);
         totem_mock.addTranca(tranca_mock);
         TotemServico.postTotem(totem_mock);
 
@@ -223,11 +223,11 @@ public class BicicletaServico
                 Mocks.BICICLETA_ANO, 9999);
         bicicletas.add(bicicleta_mock);
 
-        Tranca tranca_mock = new Tranca(8888, Mocks.BICICLETA_LOCALIZACAO, Mocks.BICICLETA_ANO,
+        Tranca tranca_mock = new Tranca(8888, Mocks.LOCALIZACAO, Mocks.BICICLETA_ANO,
                 Mocks.BICICLETA_MODELO);
         tranca_mock.setBicicleta(bicicleta_mock.getId());
         TrancaServico.postTranca(tranca_mock);
-        Totem totem_mock = new Totem(Mocks.BICICLETA_LOCALIZACAO);
+        Totem totem_mock = new Totem(Mocks.LOCALIZACAO);
         totem_mock.addBicicleta(bicicleta_mock);
         totem_mock.addTranca(tranca_mock);
         TotemServico.postTotem(totem_mock);
