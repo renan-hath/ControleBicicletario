@@ -3,9 +3,9 @@ variables:
   GIT_DEPTH: "0"  # Tells git to fetch all the branches of the project, required by the analysis task
 
 before_script:
-  - apt-get update -qy
-  - apt-get install -y ruby-dev
-  - gem install dpl
+    - apt-get update -qy
+    - apt-get install -y ruby-dev
+    - gem install dpl
 
 sonarcloud-check:
   image: maven:3.6.3-jdk-11
@@ -21,8 +21,8 @@ sonarcloud-check:
     - develop
 
 deploy:
-  image: ruby:latest
-  script:
-    - dpl --provider=heroku --app=$HEROKU_APP --api-key=$HEROKU_API_KEY
-  only:
-    - main
+    image: ruby:latest
+    script:
+        - dpl --provider=heroku --app=$HEROKU_APP --api-key=$HEROKU_API_KEY
+    only:
+        - main
