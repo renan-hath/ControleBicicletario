@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Tranca.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">controlebicicletario</a> &gt; <a href="index.source.html" class="el_package">equipamento.entidades</a> &gt; <span class="el_source">Tranca.java</span></div><h1>Tranca.java</h1><pre class="source lang-java linenums">package equipamento.entidades;
+
+import equipamento.constantes.Status;
+import java.util.UUID;
+
+public class Tranca
+{
+    //region Propriedades
+    private String id;
+    private String bicicleta;
+    private Integer numero;
+    private String localizacao;
+    private String anoDeFabricacao;
+    private String modelo;
+    private Status.Tranca status;
+    //endregion Propriedades
+
+    //region Construtor
+    public Tranca (Integer numero, String localizacao, String anoDeFabricacao, String modelo)
+<span class="fc" id="L20">    {</span>
+<span class="fc" id="L21">        this.id = UUID.randomUUID().toString();</span>
+<span class="fc" id="L22">        this.numero = numero;</span>
+<span class="fc" id="L23">        this.localizacao = localizacao;</span>
+<span class="fc" id="L24">        this.anoDeFabricacao = anoDeFabricacao;</span>
+<span class="fc" id="L25">        this.modelo = modelo;</span>
+<span class="fc" id="L26">        this.status = Status.Tranca.NOVA;</span>
+<span class="fc" id="L27">    }</span>
+    //endregion Construtor
+
+    //region Getters e setters
+    public String getId()
+    {
+<span class="fc" id="L33">        return id;</span>
+    }
+
+    public void setId(String id)
+    {
+<span class="fc" id="L38">        this.id = id;</span>
+<span class="fc" id="L39">    }</span>
+
+    public String getIdBicicleta()
+    {
+<span class="fc" id="L43">        return bicicleta;</span>
+    }
+
+    public void setBicicleta(String idBicicleta)
+    {
+<span class="fc" id="L48">        this.bicicleta = idBicicleta;</span>
+<span class="fc" id="L49">    }</span>
+
+    public Integer getNumero()
+    {
+<span class="fc" id="L53">        return numero;</span>
+    }
+
+    public void setNumero(Integer numero)
+    {
+<span class="fc" id="L58">        this.numero = numero;</span>
+<span class="fc" id="L59">    }</span>
+
+    public String getLocalizacao()
+    {
+<span class="fc" id="L63">        return localizacao;</span>
+    }
+
+    public void setLocalizacao(String localizacao)
+    {
+<span class="fc" id="L68">        this.localizacao = localizacao;</span>
+<span class="fc" id="L69">    }</span>
+
+    public String getAnoDeFabricacao()
+    {
+<span class="fc" id="L73">        return anoDeFabricacao;</span>
+    }
+
+    public void setAnoDeFabricacao(String anoDeFabricacao)
+    {
+<span class="nc" id="L78">        this.anoDeFabricacao = anoDeFabricacao;</span>
+<span class="nc" id="L79">    }</span>
+
+    public String getModelo()
+    {
+<span class="fc" id="L83">        return modelo;</span>
+    }
+
+    public void setModelo(String modelo)
+    {
+<span class="fc" id="L88">        this.modelo = modelo;</span>
+<span class="fc" id="L89">    }</span>
+
+    public Status.Tranca getStatus()
+    {
+<span class="fc" id="L93">        return status;</span>
+    }
+
+    public void setStatus(Status.Tranca status)
+    {
+<span class="fc" id="L98">        this.status = status;</span>
+<span class="fc" id="L99">    }</span>
+    //endregion Getters e setters
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>

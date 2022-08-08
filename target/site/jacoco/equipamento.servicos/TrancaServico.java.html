@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TrancaServico.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">controlebicicletario</a> &gt; <a href="index.source.html" class="el_package">equipamento.servicos</a> &gt; <span class="el_source">TrancaServico.java</span></div><h1>TrancaServico.java</h1><pre class="source lang-java linenums">package equipamento.servicos;
+
+import com.google.gson.Gson;
+import equipamento.constantes.FormatoDados;
+import equipamento.constantes.Status;
+import equipamento.entidades.Tranca;
+
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+
+public class TrancaServico
+{
+    //region Propriedades
+<span class="fc" id="L15">    private static ArrayList&lt;Tranca&gt; trancas = new ArrayList&lt;Tranca&gt;();</span>
+    //endregion Propriedades
+
+    //region Construtor
+    private TrancaServico() {}
+    //endregion Construtor
+
+    //region Métodos do serviço Tranca
+
+    //region GET Tranca
+    public static String getTrancas()
+    {
+<span class="fc" id="L27">        return trancas.toString();</span>
+    }
+
+    public static Tranca getTranca(String idTranca)
+    {
+<span class="pc bpc" id="L32" title="1 of 2 branches missed.">        if (trancas != null)</span>
+        {
+<span class="fc bfc" id="L34" title="All 2 branches covered.">            for (Tranca tranca : trancas)</span>
+            {
+<span class="fc bfc" id="L36" title="All 2 branches covered.">                if (tranca.getId().equals(idTranca))</span>
+<span class="fc" id="L37">                    return tranca;</span>
+<span class="fc" id="L38">            }</span>
+        }
+
+<span class="fc" id="L41">        return null;</span>
+    }
+
+    public static Tranca getTranca(int indice)
+    {
+<span class="fc" id="L46">        return trancas.get(indice);</span>
+    }
+    //endregion GET Tranca
+
+    //region POST Tranca
+    public static void postTranca(Tranca tranca)
+    {
+<span class="fc" id="L53">        trancas.add(tranca);</span>
+<span class="fc" id="L54">    }</span>
+
+    public static Tranca validaNovaTranca(String body)
+    {
+<span class="fc" id="L58">        Gson deserializador = new Gson();</span>
+<span class="fc" id="L59">        Tranca tranca = deserializador.fromJson(body, Tranca.class);</span>
+
+<span class="fc bfc" id="L61" title="All 2 branches covered.">        if (FormatoDados.NUMERO_ENTIDADE.matcher(tranca.getAnoDeFabricacao()).matches())</span>
+        {
+<span class="fc" id="L63">            Tranca novaTranca = new Tranca(tranca.getNumero(), tranca.getLocalizacao(),</span>
+<span class="fc" id="L64">                                           tranca.getAnoDeFabricacao(), tranca.getModelo());</span>
+
+<span class="fc" id="L66">            return novaTranca;</span>
+        }
+        else
+<span class="fc" id="L69">            return null;</span>
+    }
+    //endregion POST Tranca
+
+    //region PUT Tranca
+    public static Tranca putTranca(String body, Tranca tranca)
+    {
+<span class="fc" id="L76">        Gson deserializador = new Gson();</span>
+<span class="fc" id="L77">        Tranca trancaEditada = deserializador.fromJson(body, Tranca.class);</span>
+
+<span class="fc" id="L79">        trancaEditada.setId(tranca.getId());</span>
+<span class="fc" id="L80">        trancaEditada.setLocalizacao(tranca.getLocalizacao());</span>
+
+<span class="pc bpc" id="L82" title="1 of 2 branches missed.">        if (trancaEditada.getNumero() == null)</span>
+<span class="fc" id="L83">            trancaEditada.setNumero(tranca.getNumero());</span>
+
+<span class="pc bpc" id="L85" title="1 of 2 branches missed.">        if (trancaEditada.getStatus() == null)</span>
+<span class="fc" id="L86">            trancaEditada.setStatus(tranca.getStatus());</span>
+
+<span class="pc bpc" id="L88" title="1 of 2 branches missed.">        if (trancaEditada.getAnoDeFabricacao() == null)</span>
+<span class="nc" id="L89">            trancaEditada.setAnoDeFabricacao(tranca.getAnoDeFabricacao());</span>
+
+<span class="pc bpc" id="L91" title="1 of 2 branches missed.">        if (trancaEditada.getModelo() == null)</span>
+<span class="fc" id="L92">            trancaEditada.setModelo(tranca.getModelo());</span>
+
+<span class="fc" id="L94">        atualizarListaDeTrancas(trancaEditada);</span>
+
+<span class="fc" id="L96">        return trancaEditada;</span>
+    }
+
+    public static void atualizarListaDeTrancas(Tranca tranca)
+    {
+<span class="fc bfc" id="L101" title="All 2 branches covered.">        for (int i = 0; i &lt; trancas.size(); i++)</span>
+        {
+<span class="pc bpc" id="L103" title="1 of 2 branches missed.">            if (trancas.get(i).getId().equals(tranca.getId()))</span>
+            {
+<span class="fc" id="L105">                trancas.set(i, tranca);</span>
+            }
+        }
+<span class="fc" id="L108">    }</span>
+    //endregion PUT Tranca
+
+    //region DELETE Tranca
+    public static void deleteTranca(Tranca tranca)
+    {
+<span class="pc bpc" id="L114" title="1 of 2 branches missed.">        if (trancas != null) {</span>
+<span class="fc bfc" id="L115" title="All 2 branches covered.">            for (int i = 0; i &lt; trancas.size(); i++) {</span>
+<span class="pc bpc" id="L116" title="1 of 2 branches missed.">                if (trancas.get(i).getId().equals(tranca.getId())) {</span>
+<span class="fc" id="L117">                    trancas.get(i).setStatus(Status.Tranca.EXCLUIDA);</span>
+                }
+            }
+        }
+<span class="fc" id="L121">    }</span>
+
+    public static void deleteTrancas()
+    {
+<span class="fc" id="L125">        trancas.clear();</span>
+<span class="fc" id="L126">    }</span>
+    //endregion DELETE Tranca
+
+    //region Mocks
+    public static Tranca getTranca_mock()
+    {
+<span class="fc" id="L132">        deleteTrancas();</span>
+
+<span class="fc" id="L134">        Tranca tranca_mock = new Tranca(9999, &quot;coordenadas mockadas&quot;,</span>
+                                        &quot;1000&quot;, &quot;modelo mockado&quot;);
+<span class="fc" id="L136">        postTranca(tranca_mock);</span>
+
+<span class="fc" id="L138">        return tranca_mock;</span>
+    }
+    //endregion Mocks
+
+    public static int getTamanhoListaTrancas()
+    {
+<span class="fc" id="L144">        return trancas.size();</span>
+    }
+
+    public static boolean trancaPossuiBicicleta(String idBicicleta)
+    {
+<span class="pc bpc" id="L149" title="1 of 2 branches missed.">        for (int i = 0; i &lt; trancas.size(); i++)</span>
+        {
+<span class="pc bpc" id="L151" title="1 of 2 branches missed.">            if (trancas.get(i).getIdBicicleta().equals(idBicicleta))</span>
+            {
+<span class="fc" id="L153">                return true;</span>
+            }
+        }
+
+<span class="nc" id="L157">        return false;</span>
+    }
+
+    public static String montarEmail_TrancaRedeDeTotens(String emailFuncionario, String operacao, Date dataHora,
+                                                        Integer numeroTranca, String matriculaFuncionario)
+    {
+<span class="fc" id="L163">        SimpleDateFormat dateFormater = new SimpleDateFormat(FormatoDados.DATA);</span>
+
+<span class="fc" id="L165">        String bodyEmail = &quot;{&quot; +</span>
+                                &quot;\&quot;email\&quot;: \&quot;&quot;    + emailFuncionario + &quot;\&quot;,&quot; +
+                                &quot;\&quot;mensagem\&quot;: \&quot;&quot; + operacao + &quot; da Tranca &quot; + numeroTranca + &quot; na rede de Totens, &quot; +
+                                &quot;pelo reparador de matrícula &quot; + matriculaFuncionario + &quot; na data &quot; +
+<span class="fc" id="L169">                                 dateFormater.format(dataHora) + &quot;\&quot;&quot; +</span>
+                           &quot;}&quot;;
+
+<span class="fc" id="L172">        return bodyEmail;</span>
+    }
+    //endregion Métodos do serviço Tranca
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>

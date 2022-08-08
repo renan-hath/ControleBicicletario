@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Totem.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">controlebicicletario</a> &gt; <a href="index.source.html" class="el_package">equipamento.entidades</a> &gt; <span class="el_source">Totem.java</span></div><h1>Totem.java</h1><pre class="source lang-java linenums">package equipamento.entidades;
+
+import java.util.ArrayList;
+import java.util.UUID;
+
+public class Totem
+{
+    //region Propriedades
+    private String id;
+    private String localizacao;
+    private ArrayList&lt;Bicicleta&gt; bicicletas;
+    private ArrayList&lt;Tranca&gt; trancas;
+    //endregion Propriedades
+
+    //region Construtor
+    public Totem (String localizacao)
+<span class="fc" id="L17">    {</span>
+<span class="fc" id="L18">        this.id = UUID.randomUUID().toString();</span>
+<span class="fc" id="L19">        this.localizacao = localizacao;</span>
+<span class="fc" id="L20">        this.bicicletas = new ArrayList&lt;Bicicleta&gt;();</span>
+<span class="fc" id="L21">        this.trancas = new ArrayList&lt;Tranca&gt;();</span>
+<span class="fc" id="L22">    }</span>
+    //endregion Construtor
+
+    //region Getters e setters
+    public String getId()
+    {
+<span class="fc" id="L28">        return id;</span>
+    }
+
+    public void setId(String id)
+    {
+<span class="fc" id="L33">        this.id = id;</span>
+<span class="fc" id="L34">    }</span>
+
+    public String getLocalizacao()
+    {
+<span class="fc" id="L38">        return localizacao;</span>
+    }
+
+    public void setLocalizacao(String localizacao)
+    {
+<span class="nc" id="L43">        this.localizacao = localizacao;</span>
+<span class="nc" id="L44">    }</span>
+
+    public ArrayList&lt;Bicicleta&gt; getBicicletas()
+    {
+<span class="fc" id="L48">        return bicicletas;</span>
+    }
+
+    public void setBicicletas(ArrayList&lt;Bicicleta&gt; bicicletas)
+    {
+<span class="fc" id="L53">        this.bicicletas = bicicletas;</span>
+<span class="fc" id="L54">    }</span>
+
+    public void addBicicleta(Bicicleta bicicleta)
+    {
+<span class="fc" id="L58">        this.bicicletas.add(bicicleta);</span>
+<span class="fc" id="L59">    }</span>
+
+    public ArrayList&lt;Tranca&gt; getTrancas()
+    {
+<span class="fc" id="L63">        return trancas;</span>
+    }
+
+    public void setTrancas(ArrayList&lt;Tranca&gt; trancas)
+    {
+<span class="fc" id="L68">        this.trancas = trancas;</span>
+<span class="fc" id="L69">    }</span>
+
+    public void addTranca(Tranca tranca)
+    {
+<span class="fc" id="L73">        this.trancas.add(tranca);</span>
+<span class="fc" id="L74">    }</span>
+
+    //endregion Getters e setters
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>

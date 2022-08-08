@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TotemControle.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">controlebicicletario</a> &gt; <a href="index.source.html" class="el_package">equipamento.controles</a> &gt; <span class="el_source">TotemControle.java</span></div><h1>TotemControle.java</h1><pre class="source lang-java linenums">package equipamento.controles;
+
+import equipamento.constantes.Retornos;
+import equipamento.entidades.Bicicleta;
+import equipamento.entidades.Totem;
+import equipamento.entidades.Tranca;
+import equipamento.servicos.TotemServico;
+import equipamento.util.FuncoesJson;
+import io.javalin.http.Context;
+
+import java.util.ArrayList;
+
+public class TotemControle
+{
+    //region Construtor
+    private TotemControle() {}
+    //endregion Construtor
+
+    //region Métodos do controle Totem
+
+    //region GET Totem
+    public static void getTotens(Context ctx)
+    {
+<span class="fc" id="L24">        ctx.status(200); // OK</span>
+<span class="fc" id="L25">        ctx.result(TotemServico.getTotens());</span>
+<span class="fc" id="L26">    }</span>
+
+    public static void getTrancasTotem(Context ctx)
+    {
+<span class="fc" id="L30">        String idTotem = ctx.pathParam(&quot;id&quot;);</span>
+<span class="fc" id="L31">        ArrayList&lt;Tranca&gt; trancasTotem = null;</span>
+<span class="fc" id="L32">        Totem totem = TotemServico.getTrancasDeTotem(idTotem);</span>
+
+<span class="pc bpc" id="L34" title="1 of 2 branches missed.">        if (totem != null)</span>
+        {
+<span class="fc" id="L36">            trancasTotem = totem.getTrancas();</span>
+
+<span class="fc" id="L38">            ctx.status(200);</span>
+<span class="fc" id="L39">            ctx.result(trancasTotem.toString());</span>
+        }
+        else
+        {
+<span class="nc" id="L43">            ctx.status(400);</span>
+<span class="nc" id="L44">            ctx.result(FuncoesJson.gerarResponseErro(idTotem, &quot;404&quot;, Retornos.NAO_ENCONTRADO));</span>
+        }
+<span class="fc" id="L46">    }</span>
+
+    public static void getBicicletasTotem(Context ctx)
+    {
+<span class="fc" id="L50">        String idTotem = ctx.pathParam(&quot;id&quot;);</span>
+<span class="fc" id="L51">        ArrayList&lt;Bicicleta&gt; bicicletasTotem = null;</span>
+<span class="fc" id="L52">        Totem totem = TotemServico.getBicicletasDeTotem(idTotem);</span>
+
+<span class="fc bfc" id="L54" title="All 2 branches covered.">        if (totem != null)</span>
+        {
+<span class="fc" id="L56">            bicicletasTotem = totem.getBicicletas();</span>
+
+<span class="fc" id="L58">            ctx.status(200);</span>
+<span class="fc" id="L59">            ctx.result(bicicletasTotem.toString());</span>
+        }
+        else
+        {
+<span class="fc" id="L63">            ctx.status(404);</span>
+<span class="fc" id="L64">            ctx.result(FuncoesJson.gerarResponseErro(idTotem, &quot;404&quot;, Retornos.NAO_ENCONTRADO));</span>
+        }
+<span class="fc" id="L66">    }</span>
+    //endregion GET Totem
+
+    //region POST Totem
+    public static void postTotem(Context ctx)
+    {
+<span class="fc" id="L72">        String body = ctx.body();</span>
+
+<span class="fc" id="L74">        Totem novoTotem = TotemServico.validaNovoTotem(body);</span>
+<span class="fc" id="L75">        TotemServico.postTotem(novoTotem);</span>
+
+<span class="fc" id="L77">        ctx.status(200);</span>
+<span class="fc" id="L78">        ctx.result(TotemServico.gerarResponsePostTotem(novoTotem));</span>
+<span class="fc" id="L79">    }</span>
+    //endregion POST Totem
+
+    //region PUT Totem
+    public static void putTotem(Context ctx)
+    {
+<span class="fc" id="L85">        String idTotem = ctx.pathParam(&quot;id&quot;);</span>
+<span class="fc" id="L86">        Totem totem = TotemServico.getTotem(idTotem);</span>
+
+<span class="fc bfc" id="L88" title="All 2 branches covered.">        if (totem != null)</span>
+        {
+<span class="fc" id="L90">            Totem totemEditado = TotemServico.putTotem(ctx.body(), totem);</span>
+
+<span class="fc" id="L92">            ctx.status(200);</span>
+<span class="fc" id="L93">            ctx.result(totemEditado.toString());</span>
+<span class="fc" id="L94">        }</span>
+        else
+        {
+<span class="fc" id="L97">            ctx.status(404);</span>
+<span class="fc" id="L98">            ctx.result(FuncoesJson.gerarResponseErro(idTotem, &quot;404&quot;, Retornos.NAO_ENCONTRADO));</span>
+        }
+<span class="fc" id="L100">    }</span>
+    //endregion PUT Totem
+
+    //region DELETE Totem
+    public static void deleteTotem(Context ctx)
+    {
+<span class="fc" id="L106">        String idTotem = ctx.pathParam(&quot;id&quot;);</span>
+<span class="fc" id="L107">        Totem totem = TotemServico.getTotem(idTotem);</span>
+
+<span class="fc bfc" id="L109" title="All 2 branches covered.">        if (totem != null)</span>
+        {
+<span class="fc bfc" id="L111" title="All 2 branches covered.">            if (totem.getTrancas().isEmpty())</span>
+            {
+<span class="fc" id="L113">                TotemServico.deleteTotem(idTotem);</span>
+
+<span class="fc" id="L115">                ctx.status(200);</span>
+<span class="fc" id="L116">                ctx.result(FuncoesJson.gerarResponseErro(idTotem, &quot;200&quot;, &quot;Dados removidos&quot;));</span>
+            }
+            else
+            {
+<span class="fc" id="L120">                ctx.status(403);</span>
+<span class="fc" id="L121">                ctx.result(FuncoesJson.gerarResponseErro(idTotem, &quot;403&quot;, &quot;Totem com trancas não removido&quot;));</span>
+            }
+        }
+        else
+        {
+<span class="fc" id="L126">            ctx.status(404);</span>
+<span class="fc" id="L127">            ctx.result(FuncoesJson.gerarResponseErro(idTotem, &quot;404&quot;, Retornos.NAO_ENCONTRADO));</span>
+        }
+<span class="fc" id="L129">    }</span>
+    //endregion DELETE Totem
+
+    //endregion Métodos do controle Totem
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>

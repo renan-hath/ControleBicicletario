@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TotemServico.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">controlebicicletario</a> &gt; <a href="index.source.html" class="el_package">equipamento.servicos</a> &gt; <span class="el_source">TotemServico.java</span></div><h1>TotemServico.java</h1><pre class="source lang-java linenums">package equipamento.servicos;
+
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import equipamento.constantes.FormatoDados;
+import equipamento.constantes.Mocks;
+import equipamento.constantes.Status;
+import equipamento.entidades.Bicicleta;
+import equipamento.entidades.Totem;
+import equipamento.entidades.Tranca;
+import equipamento.util.FuncoesJson;
+
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+public class TotemServico
+{
+    //region Propriedades
+<span class="fc" id="L22">    private static ArrayList&lt;Totem&gt; totens = new ArrayList&lt;&gt;();</span>
+    //endregion Propriedades
+
+    //region Construtor
+    private TotemServico() {}
+    //endregion Construtor
+
+    //region Métodos do serviço Totem
+    //region GET Totem
+    public static String getTotens()
+    {
+<span class="fc" id="L33">        return totens.toString();</span>
+    }
+
+    public static Totem getTotem(String idTotem)
+    {
+<span class="pc bpc" id="L38" title="1 of 2 branches missed.">        if (FormatoDados.ID_ENTIDADE.matcher(idTotem).matches())</span>
+        {
+<span class="fc" id="L40">            Totem totemProcurado = totens.stream().filter(totem -&gt;</span>
+<span class="fc" id="L41">                                                   idTotem.equals(totem.getId()))</span>
+<span class="fc" id="L42">                                                  .findAny().orElse(null);</span>
+//            totens.add(totemProcurado); (VOLTAR AQUI)
+<span class="fc" id="L44">            return totemProcurado;</span>
+        }
+        else
+<span class="nc" id="L47">            return null;</span>
+    }
+
+    public static Totem getTotem(int indice)
+    {
+<span class="fc" id="L52">        Totem totem = totens.get(indice);</span>
+
+<span class="fc" id="L54">        return totem;</span>
+    }
+    //endregion GET Totem
+
+    //region POST Totem
+    public static void postTotem(Totem totem)
+    {
+<span class="fc" id="L61">        totens.add(totem);</span>
+<span class="fc" id="L62">    }</span>
+
+    public static Totem validaNovoTotem(String body)
+    {
+<span class="fc" id="L66">        Gson deserializador = new Gson();</span>
+<span class="fc" id="L67">        Totem totem = deserializador.fromJson(body, Totem.class);</span>
+
+<span class="fc" id="L69">        Totem novoTotem = new Totem(totem.getLocalizacao());</span>
+
+<span class="fc" id="L71">        return novoTotem;</span>
+    }
+
+    public static String gerarResponsePostTotem(Totem totem)
+    {
+<span class="fc" id="L76">        Map&lt;String, String&gt; localizacao = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc" id="L77">        localizacao.put(&quot;localizacao&quot;, totem.getLocalizacao());</span>
+<span class="fc" id="L78">        String response = FuncoesJson.serializarJson(localizacao);</span>
+
+<span class="fc" id="L80">        return response;</span>
+    }
+    //endregion POST Totem
+
+    //region PUT Totem
+    public static Totem putTotem(String body, Totem totem)
+    {
+<span class="fc" id="L87">        Gson deserializador = new Gson();</span>
+<span class="fc" id="L88">        Totem totemEditado = deserializador.fromJson(body, Totem.class);</span>
+
+<span class="fc" id="L90">        totemEditado.setId(totem.getId());</span>
+<span class="fc" id="L91">        totemEditado.setBicicletas(totem.getBicicletas());</span>
+<span class="fc" id="L92">        totemEditado.setTrancas(totem.getTrancas());</span>
+
+<span class="pc bpc" id="L94" title="1 of 2 branches missed.">        if (totemEditado.getLocalizacao() == null)</span>
+<span class="nc" id="L95">            totemEditado.setLocalizacao(totem.getLocalizacao());</span>
+
+<span class="fc" id="L97">        atualizarListaDeTotens(totem);</span>
+
+<span class="fc" id="L99">        return totemEditado;</span>
+    }
+
+    public static void atualizarListaDeTotens(Totem totem)
+    {
+<span class="fc bfc" id="L104" title="All 2 branches covered.">        for (int i = 0; i &lt; totens.size(); i++)</span>
+        {
+<span class="pc bpc" id="L106" title="1 of 2 branches missed.">            if (totens.get(i).getId().equals(totem.getId()))</span>
+            {
+<span class="fc" id="L108">                totens.set(i, totem);</span>
+            }
+        }
+<span class="fc" id="L111">    }</span>
+    //endregion PUT Totem
+
+    //region DELETE Totem
+    public static void deleteTotens()
+    {
+<span class="fc" id="L117">        totens.clear();</span>
+<span class="fc" id="L118">    }</span>
+
+    public static ArrayList&lt;Totem&gt; deleteTotem(String idTotem)
+    {
+<span class="fc" id="L122">        totens.removeIf(totem -&gt;</span>
+<span class="fc" id="L123">                        totem.getId().equals(idTotem));</span>
+
+<span class="fc" id="L125">        return totens;</span>
+    }
+    //endregion DELETE Totem
+
+
+    //region GET Bicicletas de Totem
+    public static Totem getBicicletasDeTotem(String idTotem)
+    {
+<span class="fc" id="L133">        return totens.stream().filter(totem -&gt;</span>
+<span class="fc" id="L134">                                      idTotem.equals(totem.getId())).</span>
+<span class="fc" id="L135">                                      findAny().orElse(null);</span>
+    }
+    //endregion GET Bicicletas de Totem
+
+    //region POST Bicicleta na Rede de Totens
+    public static void postBicicletaRedeDeTotens(String idTranca, Bicicleta bicicleta)
+    {
+<span class="fc" id="L142">        totens.stream().filter(totem -&gt;</span>
+<span class="fc" id="L143">                               totem.getTrancas().stream().</span>
+<span class="fc" id="L144">                               map(Tranca::getId).anyMatch(idTranca::equals)).</span>
+<span class="fc" id="L145">                               findFirst().ifPresent(totem -&gt;</span>
+                               {
+<span class="fc" id="L147">                                   totem.addBicicleta(bicicleta);</span>
+<span class="fc" id="L148">                               });</span>
+<span class="fc" id="L149">    }</span>
+
+    public static void postBicicleta_RetirarDaRedeTotens(Bicicleta bicicleta)
+    {
+<span class="nc" id="L153">        totens.forEach(totem -&gt;</span>
+<span class="nc" id="L154">                totem.getBicicletas().remove(bicicleta));</span>
+<span class="nc" id="L155">    }</span>
+    //endregion POST Bicicleta na Rede de Totens
+
+    //region PUT Bicicleta na Rede de Totens
+    public static void putBicicletaRedeDeTotens(Bicicleta bicicleta)
+    {
+<span class="fc" id="L161">        totens.stream().filter(totem -&gt;</span>
+<span class="fc" id="L162">                               totem.getBicicletas().stream().</span>
+<span class="fc" id="L163">                               map(Bicicleta::getId).anyMatch(bicicleta.getId()::equals)).</span>
+<span class="fc" id="L164">                               findFirst().ifPresent(totem -&gt;</span>
+                               {
+<span class="fc bfc" id="L166" title="All 2 branches covered.">                                   for (int i = 0; i &lt; totem.getTrancas().size(); i++)</span>
+                                   {
+<span class="pc bpc" id="L168" title="1 of 2 branches missed.">                                       if (totem.getBicicletas().get(i).getId().equals(bicicleta.getId()))</span>
+                                       {
+<span class="fc" id="L170">                                           totem.getBicicletas().set(i, bicicleta);</span>
+                                       }
+                                   }
+<span class="fc" id="L173">                               });</span>
+<span class="fc" id="L174">    }</span>
+    //endregion PUT Bicicleta na Rede de Totens
+
+
+    //region GET Trancas de Totem
+    public static Totem getTrancasDeTotem(String idTotem)
+    {
+<span class="fc" id="L181">        return totens.stream().filter(totem -&gt;</span>
+<span class="fc" id="L182">                                      idTotem.equals(totem.getId())).</span>
+<span class="fc" id="L183">                                      findAny().orElse(null);</span>
+    }
+
+    public static String[] getTranca_e_Totem(String body)
+    {
+<span class="fc" id="L188">        JsonObject objJson = FuncoesJson.deserializarJson(body);</span>
+<span class="fc" id="L189">        String idTranca = objJson.get(&quot;idTranca&quot;).getAsString();</span>
+<span class="fc" id="L190">        String idTotem = objJson.get(&quot;idTotem&quot;).getAsString();</span>
+<span class="fc" id="L191">        String[] tranca_e_Totem = {idTranca, idTotem};</span>
+
+<span class="fc" id="L193">        return tranca_e_Totem;</span>
+    }
+    //endregion GET Trancas de Totem
+
+    //region POST Tranca na Rede de Totens
+    public static void postTranca_IntegrarNaRedeDeTotens(String idTotem, Tranca tranca)
+    {
+<span class="fc" id="L200">        totens.stream().filter(totem -&gt;</span>
+<span class="fc" id="L201">                               idTotem.equals(totem.getId())).</span>
+<span class="fc" id="L202">                               findFirst().ifPresent(totem -&gt;</span>
+<span class="fc" id="L203">                               totem.addTranca(tranca));</span>
+<span class="fc" id="L204">    }</span>
+
+    public static void postTranca_RetirarDaRedeDeTotens(Tranca tranca)
+    {
+<span class="nc" id="L208">        totens.forEach(totem -&gt;</span>
+<span class="nc" id="L209">                totem.getTrancas().remove(tranca));</span>
+<span class="nc" id="L210">    }</span>
+    //endregion POST Tranca na Rede de Totens
+
+    //region PUT Tranca na Rede de Totens
+    public static void putTrancaRedeDeTotens(Tranca tranca)
+    {
+<span class="fc" id="L216">        totens.stream().filter(totem -&gt;</span>
+<span class="fc" id="L217">                               totem.getTrancas().stream().map(Tranca::getId).</span>
+<span class="fc" id="L218">                               anyMatch(tranca.getId()::equals)).</span>
+<span class="fc" id="L219">                               findFirst().ifPresent(totem -&gt;</span>
+                               {
+<span class="fc bfc" id="L221" title="All 2 branches covered.">                                   for (int i = 0; i &lt; totem.getTrancas().size(); i++)</span>
+                                   {
+<span class="pc bpc" id="L223" title="1 of 2 branches missed.">                                       if (totem.getTrancas().get(i).getId().equals(tranca.getId()))</span>
+                                       {
+<span class="fc" id="L225">                                           totem.getTrancas().set(i, tranca);</span>
+                                       }
+                                   }
+<span class="fc" id="L228">                               });</span>
+
+<span class="fc" id="L230">    }</span>
+    //endregion PUT Tranca na Rede de Totens
+
+
+    //region Mocks
+    public static Totem getTotem_mock()
+    {
+<span class="fc" id="L237">        deleteTotens();</span>
+
+<span class="fc" id="L239">        Totem totem_mock = new Totem(Mocks.LOCALIZACAO);</span>
+<span class="fc" id="L240">        postTotem(totem_mock);</span>
+
+<span class="fc" id="L242">        return totem_mock;</span>
+    }
+
+    public static String getTrancaTotem_mock()
+    {
+<span class="fc" id="L247">        Totem totem_mock = getTotem_mock();</span>
+<span class="fc" id="L248">        Tranca tranca_mock = TrancaServico.getTranca_mock();</span>
+<span class="fc" id="L249">        tranca_mock.setStatus(Status.Tranca.LIVRE);</span>
+
+<span class="fc" id="L251">        totem_mock.addTranca(tranca_mock);</span>
+<span class="fc" id="L252">        TotemServico.postTotem(totem_mock);</span>
+
+<span class="fc" id="L254">        Map&lt;String, String&gt; itens = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc" id="L255">        itens.put(&quot;idTranca&quot;, tranca_mock.getId());</span>
+<span class="fc" id="L256">        itens.put(&quot;idTotem&quot;, totem_mock.getId());</span>
+
+<span class="fc" id="L258">        String response = FuncoesJson.serializarJson(itens);</span>
+<span class="fc" id="L259">        return response;</span>
+    }
+    //endregion Mocks
+
+    public static int getTamanhoRedeTotens()
+    {
+<span class="fc" id="L265">        int tamanhoRedeTotens = totens.size();</span>
+
+<span class="fc" id="L267">        return tamanhoRedeTotens;</span>
+    }
+
+    public static String montarEmail_BicicletaRedeDeTotens(String emailCiclista, String operacao, Date dataHora,
+                                                           Integer numeroBicicleta, Integer numeroTranca)
+    {
+<span class="fc" id="L273">        SimpleDateFormat dateFormater = new SimpleDateFormat(FormatoDados.DATA);</span>
+
+<span class="fc" id="L275">        String bodyEmail = &quot;{&quot; +</span>
+                                &quot;\&quot;email\&quot;: \&quot;&quot;    + emailCiclista + &quot;\&quot;,&quot; +
+                                &quot;\&quot;mensagem\&quot;: \&quot;&quot; + operacao + &quot; da Bicicleta &quot; + numeroBicicleta + &quot; de tranca &quot; +
+<span class="fc" id="L278">                                 numeroTranca + &quot;na rede de Totens, na data &quot; + dateFormater.format(dataHora) + &quot;\&quot;&quot; +</span>
+                           &quot;}&quot;;
+
+<span class="fc" id="L281">        return bodyEmail;</span>
+    }
+    //endregion Métodos do serviço Totem
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>
