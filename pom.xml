@@ -123,7 +123,7 @@
                     <appName>pm-controlebicicletario</appName>
                     <processTypes>
                         <!-- Tell Heroku how to launch your application -->
-                        <web>web: java $JAVA_OPTS -cp target/classes:target/dependency/* Main</web>
+                        <web>web: java $JAVA_OPTS -cp target/classes:target/dependency/* g5.Main</web>
                     </processTypes>
                 </configuration>
             </plugin>
