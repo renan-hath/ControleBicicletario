@@ -11,7 +11,7 @@
     <properties>
         <maven.compiler.source>1.7</maven.compiler.source>
         <maven.compiler.target>1.7</maven.compiler.target>
-
+        <heroku-maven-plugin.version>3.0.4</heroku-maven-plugin.version>
         <sonar.organization>pm-grupo5</sonar.organization>
         <sonar.projectKey>ControleBicicletario</sonar.projectKey>
 
