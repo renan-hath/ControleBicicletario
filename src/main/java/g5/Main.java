@@ -8,5 +8,6 @@ public class Main
     {
         Aplicacao aplicacao = new Aplicacao();
         aplicacao.iniciar();
+
     }
 }
