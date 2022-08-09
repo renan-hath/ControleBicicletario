@@ -15,6 +15,6 @@ public class Endpoints
     public static final String TRANCA_ID = "tranca/{id}";
 
     public static final String ENDERECO = "http://localhost:";
-    public static final String PORTA = "7010/";
+    public static final String PORTA = "7000/";
     public static final String LOCALHOST = ENDERECO + PORTA;
 }

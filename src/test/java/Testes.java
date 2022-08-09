@@ -25,7 +25,7 @@ public class Testes
     @BeforeAll
     static void inicializar()
     {
-        aplicacao.iniciar(7010);
+        aplicacao.iniciar();
     }
 
     @AfterAll
