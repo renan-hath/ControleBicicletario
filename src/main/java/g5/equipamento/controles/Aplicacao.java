@@ -43,9 +43,10 @@ public class Aplicacao
     //endregion Endpoints
 
     //region Métodos da aplicação
-    public void iniciar(int port)
+    public void iniciar()
     {
-        this.app.start(port);
+
+        this.app.start(getHerokuAssignedPort());
     }
 
     public void parar()
@@ -54,7 +55,7 @@ public class Aplicacao
     }
 
     // Método Javalin para ouvir na porta correta
-    public static int getHerokuAssignedPort() {
+    private static int getHerokuAssignedPort() {
         String herokuPort = System.getenv("PORT");
 
         if (herokuPort != null) {
