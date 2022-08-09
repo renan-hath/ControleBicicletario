@@ -14,9 +14,10 @@
         <heroku-maven-plugin.version>3.0.4</heroku-maven-plugin.version>
         <sonar.organization>pm-grupo5</sonar.organization>
         <sonar.projectKey>ControleBicicletario</sonar.projectKey>
-
         <maven-surefire-plugin.version>3.0.0-M5</maven-surefire-plugin.version>
-
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <javalin.version>3.13.10</javalin.version>
+        <unirest-java.version>3.11.11</unirest-java.version>
         <jacoco-maven-plugin.version>0.8.7</jacoco-maven-plugin.version>
         <jacoco.unit-tests.limit.instruction-ratio>0%</jacoco.unit-tests.limit.instruction-ratio>
         <jacoco.unit-tests.limit.branch-ratio>0%</jacoco.unit-tests.limit.branch-ratio>
