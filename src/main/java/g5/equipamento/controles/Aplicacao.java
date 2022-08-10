@@ -23,7 +23,7 @@ public class Aplicacao
         path(Endpoints.BICICLETA_ID,                         () -> get(BicicletaControle::getBicicleta));
         path(Endpoints.BICICLETA_ID,                         () -> put(BicicletaControle::putBicicleta));
         path(Endpoints.BICICLETA_ID,                         () -> delete(BicicletaControle::deleteBicicleta));
-        path(Endpoints.BICICLETA_ID + "/status/{acao}", () -> post(BicicletaControle::postBicicletaStatus));
+        path(Endpoints.BICICLETA_ID + "/status/:acao", () -> post(BicicletaControle::postBicicletaStatus));
         path(Endpoints.TOTEM,                                () -> get(TotemControle::getTotens));
         path(Endpoints.TOTEM,                                () -> post(TotemControle::postTotem));
         path(Endpoints.TRANCA + "/integrarNaRede",      () -> post(TrancaControle::postTranca_IntegrarNaRede));
@@ -38,7 +38,7 @@ public class Aplicacao
         path(Endpoints.TRANCA_ID,                            () -> put(TrancaControle::putTranca));
         path(Endpoints.TRANCA_ID,                            () -> delete(TrancaControle::deleteTranca));
         path(Endpoints.TRANCA_ID + "/bicicleta",        () -> get(TrancaControle::getBicicletaDaTranca));
-        path(Endpoints.TRANCA_ID + "/status/{acao}",    () -> post(TrancaControle::postTrancaStatus));
+        path(Endpoints.TRANCA_ID + "/status/:acao",    () -> post(TrancaControle::postTrancaStatus));
     });
     //endregion Endpoints
 
