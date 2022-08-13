@@ -1,13 +1,12 @@
-import g5.equipamento.constantes.Endpoints;
-import g5.equipamento.constantes.Status;
-import g5.equipamento.controles.Aplicacao;
-import g5.equipamento.entidades.Bicicleta;
-import g5.equipamento.entidades.Totem;
-import g5.equipamento.entidades.Tranca;
-import g5.equipamento.servicos.BicicletaServico;
-import g5.equipamento.servicos.TotemServico;
-import g5.equipamento.servicos.TrancaServico;
-import io.javalin.Javalin;
+import equipamento.constantes.Endpoints;
+import equipamento.constantes.Status;
+import equipamento.Aplicacao;
+import equipamento.entidades.Bicicleta;
+import equipamento.entidades.Totem;
+import equipamento.entidades.Tranca;
+import equipamento.servicos.BicicletaServico;
+import equipamento.servicos.TotemServico;
+import equipamento.servicos.TrancaServico;
 import kong.unirest.HttpResponse;
 import kong.unirest.JsonNode;
 import kong.unirest.Unirest;
@@ -25,7 +24,7 @@ public class Testes
     @BeforeAll
     static void inicializar()
     {
-        aplicacao.iniciar();
+        aplicacao.iniciar(7010);
     }
 
     @AfterAll
