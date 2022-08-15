@@ -99,6 +99,8 @@ public class TestesUnidade
     @Test // 6 - POST Bicicleta_IntegrarNaRede
     void postBicicleta_IntegrarNaRede_test()
     {
+        BicicletaServico.deleteEntidades();
+
         Tranca tranca = TrancaServico.getTranca1_mock();
         Bicicleta bicicleta = (Bicicleta) BicicletaServico.getObject_mock("bicicleta", BicicletaServico.getBicicleta1_mock(),
                                                                           tranca);
@@ -109,6 +111,14 @@ public class TestesUnidade
         tranca.setBicicleta(bicicleta.getId());
         tranca.setStatus(Status.Tranca.OCUPADA);
         TotemServico.postBicicletaRedeDeTotens(tranca.getId(), bicicleta);
+
+        List<Bicicleta> bicicletasReturn = TotemServico.getBicicletasDeTotem(TotemServico.getTotem(0).getId()).getBicicletas();
+
+        assertEquals(bicicleta.getMarca(), bicicletasReturn.get(0).getMarca());
+        assertEquals(bicicleta.getModelo(), bicicletasReturn.get(0).getModelo());
+        assertEquals(bicicleta.getAno(), bicicletasReturn.get(0).getAno());
+        assertEquals(bicicleta.getNumero(), bicicletasReturn.get(0).getNumero());
+        assertEquals(bicicleta.getStatus(), bicicletasReturn.get(0).getStatus());
     }
 
     //region PUT
@@ -137,10 +147,13 @@ public class TestesUnidade
         BicicletaServico.deleteEntidades();
 
         Bicicleta bicicleta = BicicletaServico.getBicicleta1_mock();
+        String idBicicleta = bicicleta.getId();
         Tranca tranca = TrancaServico.getTranca1_mock();
         tranca.setBicicleta(bicicleta.getId());
 
         BicicletaServico.deleteBicicleta(bicicleta);
+
+        assertEquals("Excluída", bicicleta.getStatus());
     }
     //endregion DELETE
 
@@ -268,6 +281,8 @@ public class TestesUnidade
         tranca.setBicicleta(bicicleta.getId());
 
         TrancaServico.deleteTranca(tranca);
+
+        assertEquals("Excluída", tranca.getStatus());
     }
     //endregion DELETE
 
@@ -359,6 +374,8 @@ public class TestesUnidade
         Totem totem = TotemServico.getTotem_mock();
 
         TotemServico.deleteTotem(totem.getId());
+
+        assertEquals(null, TotemServico.getTotem(totem.getId()));
     }
     //endregion DELETE
 

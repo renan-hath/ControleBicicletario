@@ -141,7 +141,6 @@ public class TrancaControle
         JsonObject objJson = FuncoesJson.deserializarJson(body);
 
         String idTranca = objJson.get("idTranca").getAsString();
-        String idTotem = objJson.get("idTotem").getAsString();
         Tranca tranca = TrancaServico.getTranca(idTranca);
 
         if (tranca != null)
