@@ -14,6 +14,7 @@ public class Status
 
         private final String valor;
 
+        @Override
         public String toString()
         {
             return valor;
@@ -48,6 +49,7 @@ public class Status
 
         private final String valor;
 
+        @Override
         public String toString()
         {
             return valor;
