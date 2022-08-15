@@ -1,5 +1,6 @@
 package equipamento.controles;
 
+import com.google.gson.Gson;
 import equipamento.constantes.Retornos;
 import equipamento.entidades.Bicicleta;
 import equipamento.entidades.Totem;
@@ -9,6 +10,7 @@ import equipamento.util.FuncoesJson;
 import io.javalin.http.Context;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class TotemControle
 {
@@ -21,8 +23,10 @@ public class TotemControle
     //region GET Totem
     public static void getTotens(Context ctx)
     {
+        List<Totem> totens = TotemServico.getTotens();
+
         ctx.status(200); // OK
-        ctx.result(TotemServico.getTotens());
+        ctx.json(totens);
     }
 
     public static void getTrancasTotem(Context ctx)
@@ -41,7 +45,7 @@ public class TotemControle
         else
         {
             ctx.status(400);
-            ctx.result(FuncoesJson.gerarResponseErro(idTotem, "404", Retornos.NAO_ENCONTRADO));
+            ctx.result(FuncoesJson.gerarResponse(idTotem, "404", Retornos.NAO_ENCONTRADO));
         }
     }
 
@@ -61,7 +65,7 @@ public class TotemControle
         else
         {
             ctx.status(404);
-            ctx.result(FuncoesJson.gerarResponseErro(idTotem, "404", Retornos.NAO_ENCONTRADO));
+            ctx.result(FuncoesJson.gerarResponse(idTotem, "404", Retornos.NAO_ENCONTRADO));
         }
     }
     //endregion GET Totem
@@ -70,8 +74,10 @@ public class TotemControle
     public static void postTotem(Context ctx)
     {
         String body = ctx.body();
+        Gson deserializador = new Gson();
 
-        Totem novoTotem = TotemServico.validaNovoTotem(body);
+        Totem totem = deserializador.fromJson(body, Totem.class);
+        Totem novoTotem = TotemServico.validaNovoTotem(totem);
         TotemServico.postTotem(novoTotem);
 
         ctx.status(200);
@@ -82,20 +88,22 @@ public class TotemControle
     //region PUT Totem
     public static void putTotem(Context ctx)
     {
+        String body = ctx.body();
+        Gson deserializador = new Gson();
+
         String idTotem = ctx.pathParam("id");
         Totem totem = TotemServico.getTotem(idTotem);
+        Totem totemEditado = deserializador.fromJson(body, Totem.class);
 
         if (totem != null)
         {
-            Totem totemEditado = TotemServico.putTotem(ctx.body(), totem);
-
             ctx.status(200);
-            ctx.json(totemEditado);
+            ctx.json(TotemServico.putTotem(totemEditado, totem));
         }
         else
         {
             ctx.status(404);
-            ctx.result(FuncoesJson.gerarResponseErro(idTotem, "404", Retornos.NAO_ENCONTRADO));
+            ctx.result(FuncoesJson.gerarResponse(idTotem, "404", Retornos.NAO_ENCONTRADO));
         }
     }
     //endregion PUT Totem
@@ -113,18 +121,18 @@ public class TotemControle
                 TotemServico.deleteTotem(idTotem);
 
                 ctx.status(200);
-                ctx.result(FuncoesJson.gerarResponseErro(idTotem, "200", "Dados removidos"));
+                ctx.result(FuncoesJson.gerarResponse(idTotem, "200", "Dados removidos"));
             }
             else
             {
                 ctx.status(403);
-                ctx.result(FuncoesJson.gerarResponseErro(idTotem, "403", "Totem com trancas não removido"));
+                ctx.result(FuncoesJson.gerarResponse(idTotem, "403", "Totem com trancas não removido"));
             }
         }
         else
         {
             ctx.status(404);
-            ctx.result(FuncoesJson.gerarResponseErro(idTotem, "404", Retornos.NAO_ENCONTRADO));
+            ctx.result(FuncoesJson.gerarResponse(idTotem, "404", Retornos.NAO_ENCONTRADO));
         }
     }
     //endregion DELETE Totem

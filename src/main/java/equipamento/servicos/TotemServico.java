@@ -11,10 +11,7 @@ import equipamento.entidades.Tranca;
 import equipamento.util.FuncoesJson;
 
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.LinkedHashMap;
-import java.util.Map;
+import java.util.*;
 
 public class TotemServico
 {
@@ -28,9 +25,9 @@ public class TotemServico
 
     //region Métodos do serviço Totem
     //region GET Totem
-    public static String getTotens()
+    public static List<Totem> getTotens()
     {
-        return totens.toString();
+        return totens;
     }
 
     public static Totem getTotem(String idTotem)
@@ -56,16 +53,15 @@ public class TotemServico
     //endregion GET Totem
 
     //region POST Totem
-    public static void postTotem(Totem totem)
+    public static Totem postTotem(Totem totem)
     {
         totens.add(totem);
+
+        return totem;
     }
 
-    public static Totem validaNovoTotem(String body)
+    public static Totem validaNovoTotem(Totem totem)
     {
-        Gson deserializador = new Gson();
-        Totem totem = deserializador.fromJson(body, Totem.class);
-
         Totem novoTotem = new Totem(totem.getLocalizacao());
 
         return novoTotem;
@@ -82,11 +78,8 @@ public class TotemServico
     //endregion POST Totem
 
     //region PUT Totem
-    public static Totem putTotem(String body, Totem totem)
+    public static Totem putTotem(Totem totemEditado, Totem totem)
     {
-        Gson deserializador = new Gson();
-        Totem totemEditado = deserializador.fromJson(body, Totem.class);
-
         totemEditado.setId(totem.getId());
         totemEditado.setBicicletas(totem.getBicicletas());
         totemEditado.setTrancas(totem.getTrancas());
@@ -181,16 +174,6 @@ public class TotemServico
         return totens.stream().filter(totem ->
                                       idTotem.equals(totem.getId())).
                                       findAny().orElse(null);
-    }
-
-    public static String[] getTranca_e_Totem(String body)
-    {
-        JsonObject objJson = FuncoesJson.deserializarJson(body);
-        String idTranca = objJson.get("idTranca").getAsString();
-        String idTotem = objJson.get("idTotem").getAsString();
-        String[] tranca_e_Totem = {idTranca, idTotem};
-
-        return tranca_e_Totem;
     }
     //endregion GET Trancas de Totem
 

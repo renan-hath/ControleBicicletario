@@ -55,11 +55,8 @@ public class TrancaServico
         trancas.add(tranca);
     }
 
-    public static Tranca validaNovaTranca(String body)
+    public static Tranca validaNovaTranca(Tranca tranca)
     {
-        Gson deserializador = new Gson();
-        Tranca tranca = deserializador.fromJson(body, Tranca.class);
-
         if (FormatoDados.NUMERO_ENTIDADE.matcher(tranca.getAno()).matches())
         {
             Tranca novaTranca = new Tranca(tranca.getNumero(), tranca.getLocalizacao(),
@@ -73,29 +70,26 @@ public class TrancaServico
     //endregion POST Tranca
 
     //region PUT Tranca
-    public static Tranca putTranca(String body, Tranca tranca)
+    public static Tranca putTranca(Tranca trancaSendoEditada, Tranca tranca)
     {
-        Gson deserializador = new Gson();
-        Tranca trancaEditada = deserializador.fromJson(body, Tranca.class);
+        trancaSendoEditada.setId(tranca.getId());
+        trancaSendoEditada.setLocalizacao(tranca.getLocalizacao());
 
-        trancaEditada.setId(tranca.getId());
-        trancaEditada.setLocalizacao(tranca.getLocalizacao());
+        if (trancaSendoEditada.getNumero() == null)
+            trancaSendoEditada.setNumero(tranca.getNumero());
 
-        if (trancaEditada.getNumero() == null)
-            trancaEditada.setNumero(tranca.getNumero());
+        if (trancaSendoEditada.getStatus() == null)
+            trancaSendoEditada.setStatus(Status.Tranca.valueOf(Status.Tranca.getNomePorValor(tranca.getStatus())));
 
-        if (trancaEditada.getStatus() == null)
-            trancaEditada.setStatus(Status.Tranca.valueOf(Status.Tranca.getNomePorValor(tranca.getStatus())));
+        if (trancaSendoEditada.getAno() == null)
+            trancaSendoEditada.setAno(tranca.getAno());
 
-        if (trancaEditada.getAno() == null)
-            trancaEditada.setAno(tranca.getAno());
+        if (trancaSendoEditada.getModelo() == null)
+            trancaSendoEditada.setModelo(tranca.getModelo());
 
-        if (trancaEditada.getModelo() == null)
-            trancaEditada.setModelo(tranca.getModelo());
+        atualizarListaDeTrancas(trancaSendoEditada);
 
-        atualizarListaDeTrancas(trancaEditada);
-
-        return trancaEditada;
+        return trancaSendoEditada;
     }
 
     public static void atualizarListaDeTrancas(Tranca tranca)

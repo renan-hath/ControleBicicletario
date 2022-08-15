@@ -59,6 +59,15 @@ public class FuncoesJson
         return conversor.fromJson(json, tipo);
     }
 
+    public static List<Totem> converterJsonParaListTotem(String json)
+    {
+        Gson conversor = new GsonBuilder().setPrettyPrinting().create();
+
+        Type tipo = new TypeToken<List<Totem>>(){}.getType();
+
+        return conversor.fromJson(json, tipo);
+    }
+
     public static String gerarRequestBicicleta(Bicicleta bicicleta)
     {
         Map<String, String> dadosRequest = new LinkedHashMap<>();
@@ -103,7 +112,7 @@ public class FuncoesJson
         return request;
     }
 
-    public static String gerarResponseErro(String idEntidade, String codigoResponse, String mensagemErro)
+    public static String gerarResponse(String idEntidade, String codigoResponse, String mensagemErro)
     {
         Map<String, String> dadosErro = new LinkedHashMap<>();
         String response;

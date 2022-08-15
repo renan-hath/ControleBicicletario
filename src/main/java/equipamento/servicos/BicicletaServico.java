@@ -69,11 +69,8 @@ public class BicicletaServico
     //endregion GET Bicicleta
 
     //region POST Bicicleta
-    public static Bicicleta postBicicleta(String body)
+    public static Bicicleta postBicicleta(Bicicleta bicicleta)
     {
-        Gson deserializador = new Gson();
-        Bicicleta bicicleta = deserializador.fromJson(body, Bicicleta.class);
-
         if (FormatoDados.NUMERO_ENTIDADE.matcher(bicicleta.getAno()).matches())
         {
             Bicicleta novaBicicleta = new Bicicleta(bicicleta.getMarca(), bicicleta.getModelo(),
@@ -88,11 +85,8 @@ public class BicicletaServico
     //endregion POST Bicicleta
 
     //region PUT Bicicleta
-    public static Bicicleta putBicicleta(String body, Bicicleta bicicleta)
+    public static Bicicleta putBicicleta(Bicicleta bicicletaEditada, Bicicleta bicicleta)
     {
-        Gson deserializador = new Gson();
-        Bicicleta bicicletaEditada = deserializador.fromJson(body, Bicicleta.class);
-
         bicicletaEditada.setId(bicicleta.getId());
 
         if (bicicletaEditada.getNumero() == null)

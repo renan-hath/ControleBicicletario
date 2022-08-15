@@ -23,7 +23,7 @@ import java.util.List;
 
 import java.util.UUID;
 
-public class Testes
+public class TestesIntegracao
 {
     private static Aplicacao aplicacao = new Aplicacao();
 
@@ -254,7 +254,7 @@ public class Testes
         assertEquals(403, response.getStatus());
     }
 
-    @Test // 14 - DELTE Bicicleta_EmUso (Erro)
+    @Test // 14 - DELETE Bicicleta_EmUso (Erro)
     void deleteBicicletaEmUso_testErro()
     {
         Bicicleta bicicleta = BicicletaServico.getBicicleta1_mock();
@@ -514,10 +514,17 @@ public class Testes
     @Test // 29 - GET Totens
     void getTotens_test()
     {
+        Totem totem = TotemServico.getTotem_mock();
+
         HttpResponse<JsonNode> response = Unirest.get(Endpoints.LOCALHOST + Endpoints.TOTEM)
                                                  .header("accept", "application/json").asJson();
 
+        List<Totem> totensResponse = FuncoesJson.converterJsonParaListTotem(response.getBody().toString());
+
         assertEquals(200, response.getStatus());
+        assertEquals(totem.getLocalizacao(), totensResponse.get(0).getLocalizacao());
+
+
     }
 
     @Test // 30 - GET Trancas Totem
@@ -632,6 +639,8 @@ public class Testes
     @Test // 36 - DELETE Totem
     void deleteTotem_test()
     {
+        BicicletaServico.deleteEntidades();
+
         Totem totem = TotemServico.getTotem_mock();
         HttpResponse<String> response = Unirest.delete(Endpoints.LOCALHOST + Endpoints.TOTEM + totem.getId())
                                                .asString();

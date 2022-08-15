@@ -1,5 +1,7 @@
 package equipamento.controles;
 
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
 import equipamento.constantes.Endpoints;
 import equipamento.constantes.Retornos;
 import equipamento.constantes.Status;
@@ -44,7 +46,7 @@ public class TrancaControle
         else
         {
             ctx.status(404);
-            ctx.result(FuncoesJson.gerarResponseErro(idTranca, "404", Retornos.NAO_ENCONTRADO));
+            ctx.result(FuncoesJson.gerarResponse(idTranca, "404", Retornos.NAO_ENCONTRADO));
         }
     }
 
@@ -65,13 +67,13 @@ public class TrancaControle
             else
             {
                 ctx.status(404);
-                ctx.result(FuncoesJson.gerarResponseErro(idTranca, "404", Retornos.NAO_ENCONTRADO));
+                ctx.result(FuncoesJson.gerarResponse(idTranca, "404", Retornos.NAO_ENCONTRADO));
             }
         }
         else
         {
             ctx.status(422);
-            ctx.result(FuncoesJson.gerarResponseErro(idTranca, "422", Retornos.DADOS_INVALIDOS));
+            ctx.result(FuncoesJson.gerarResponse(idTranca, "422", Retornos.DADOS_INVALIDOS));
         }
     }
     //endregion GET Tranca
@@ -80,8 +82,10 @@ public class TrancaControle
     public static void postTranca(Context ctx)
     {
         String body = ctx.body();
+        Gson deserializador = new Gson();
 
-        Tranca novaTranca = TrancaServico.validaNovaTranca(body);
+        Tranca tranca = deserializador.fromJson(body, Tranca.class);
+        Tranca novaTranca = TrancaServico.validaNovaTranca(tranca);
         TrancaServico.postTranca(novaTranca);
 
         if (novaTranca != null)
@@ -92,21 +96,23 @@ public class TrancaControle
         else
         {
             ctx.status(422);
-            ctx.result(FuncoesJson.gerarResponseErro("-", "422", Retornos.DADOS_INVALIDOS));
+            ctx.result(FuncoesJson.gerarResponse("-", "422", Retornos.DADOS_INVALIDOS));
         }
     }
 
     public static void postTranca_IntegrarNaRede(Context ctx)
     {
         String body = ctx.body();
+        JsonObject objJson = FuncoesJson.deserializarJson(body);
 
-        String[] tranca_e_Totem = TotemServico.getTranca_e_Totem(body);
-        Tranca tranca = TrancaServico.getTranca(tranca_e_Totem[0]);
+        String idTranca = objJson.get("idTranca").getAsString();
+        String idTotem = objJson.get("idTotem").getAsString();
+        Tranca tranca = TrancaServico.getTranca(idTranca);
 
         if (tranca != null)
         {
             tranca.setStatus(Status.Tranca.LIVRE);
-            TotemServico.postTranca_IntegrarNaRedeDeTotens(tranca_e_Totem[1], tranca);
+            TotemServico.postTranca_IntegrarNaRedeDeTotens(idTotem, tranca);
 
             String bodyEmail = TrancaServico.montarEmail_TrancaRedeDeTotens("emailFuncionario@mockado.com",
                     "Inclusão", new Date(System.currentTimeMillis()), tranca.getNumero(), "numMatriculaFuncionarioMockado");
@@ -114,27 +120,29 @@ public class TrancaControle
             // Chamada para o método POST /enviarEmail do microsserviço Externo
             Unirest.post(Endpoints.MICROSSERVICO_EXTERNO_ENVIAREMAIL).body(bodyEmail).asJson().
                     ifFailure(response -> {
-                        ctx.result(FuncoesJson.gerarResponseErro(tranca.getIdBicicleta(), "500",
+                        ctx.result(FuncoesJson.gerarResponse(tranca.getIdBicicleta(), "500",
                                                                  response.getParsingError().toString()));
                  }).ifSuccess(response -> {
                         ctx.status(200);
-                        ctx.result(FuncoesJson.gerarResponseErro(tranca.getIdBicicleta(), "200",
+                        ctx.result(FuncoesJson.gerarResponse(tranca.getIdBicicleta(), "200",
                                                                  Retornos.DADOS_CADASTRADOS));
                     });
         }
         else
         {
             ctx.status(422);
-            ctx.result(FuncoesJson.gerarResponseErro(tranca_e_Totem[0], "422", Retornos.DADOS_INVALIDOS));
+            ctx.result(FuncoesJson.gerarResponse(idTranca, "422", Retornos.DADOS_INVALIDOS));
         }
     }
 
     public static void postTranca_RetirarDaRede(Context ctx)
     {
         String body = ctx.body();
+        JsonObject objJson = FuncoesJson.deserializarJson(body);
 
-        String[] tranca_e_Totem = TotemServico.getTranca_e_Totem(body);
-        Tranca tranca = TrancaServico.getTranca(tranca_e_Totem[0]);
+        String idTranca = objJson.get("idTranca").getAsString();
+        String idTotem = objJson.get("idTotem").getAsString();
+        Tranca tranca = TrancaServico.getTranca(idTranca);
 
         if (tranca != null)
         {
@@ -151,29 +159,29 @@ public class TrancaControle
                     // Chamada para o método POST /enviarEmail do microsserviço Externo
                     Unirest.post(Endpoints.MICROSSERVICO_EXTERNO_ENVIAREMAIL).body(bodyEmail).asJson().
                             ifFailure(response -> {
-                                ctx.result(FuncoesJson.gerarResponseErro(tranca.getIdBicicleta(), "500",
+                                ctx.result(FuncoesJson.gerarResponse(tranca.getIdBicicleta(), "500",
                                                                          response.getParsingError().toString()));
                          }).ifSuccess(response -> {
                                 ctx.status(200);
-                                ctx.result(FuncoesJson.gerarResponseErro(tranca.getIdBicicleta(), "200",
+                                ctx.result(FuncoesJson.gerarResponse(tranca.getIdBicicleta(), "200",
                                                                          Retornos.DADOS_CADASTRADOS));
                             });
                 }
                 else
                 {
-                    ctx.result(FuncoesJson.gerarResponseErro(tranca_e_Totem[0], "403", "Tranca não está aposentada ou com reparo solicitado"));
+                    ctx.result(FuncoesJson.gerarResponse(idTranca, "403", "Tranca não está aposentada ou com reparo solicitado"));
                 }
             }
             else
             {
                 ctx.status(403);
-                ctx.result(FuncoesJson.gerarResponseErro(tranca_e_Totem[0], "403", "Tranca possui uma bicicleta"));
+                ctx.result(FuncoesJson.gerarResponse(idTranca, "403", "Tranca possui uma bicicleta"));
             }
         }
         else
         {
             ctx.status(422);
-            ctx.result(FuncoesJson.gerarResponseErro(tranca_e_Totem[0], "422", Retornos.DADOS_INVALIDOS));
+            ctx.result(FuncoesJson.gerarResponse(idTranca, "422", Retornos.DADOS_INVALIDOS));
         }
     }
 
@@ -206,7 +214,7 @@ public class TrancaControle
             if (statusTrancaAusente)
             {
                 ctx.status(422);
-                ctx.result(FuncoesJson.gerarResponseErro(idTranca, "422", Retornos.DADOS_INVALIDOS));
+                ctx.result(FuncoesJson.gerarResponse(idTranca, "422", Retornos.DADOS_INVALIDOS));
             }
             else
             {
@@ -217,7 +225,7 @@ public class TrancaControle
         else
         {
             ctx.status(404);
-            ctx.result(FuncoesJson.gerarResponseErro(idTranca, "404", Retornos.NAO_ENCONTRADO));
+            ctx.result(FuncoesJson.gerarResponse(idTranca, "404", Retornos.NAO_ENCONTRADO));
         }
     }
     //endregion POST Tranca
@@ -225,12 +233,16 @@ public class TrancaControle
     //region PUT Tranca
     public static void putTranca(Context ctx)
     {
+        String body = ctx.body();
+        Gson deserializador = new Gson();
+
         String idTranca = ctx.pathParam("id");
         Tranca tranca = TrancaServico.getTranca(idTranca);
+        Tranca trancaSendoEditada = deserializador.fromJson(body, Tranca.class);
 
         if (tranca != null)
         {
-            Tranca trancaEditada = TrancaServico.putTranca(ctx.body(), tranca);
+            Tranca trancaEditada = TrancaServico.putTranca(trancaSendoEditada, tranca);
             TrancaServico.atualizarListaDeTrancas(trancaEditada);
             TotemServico.putTrancaRedeDeTotens(trancaEditada);
 
@@ -240,7 +252,7 @@ public class TrancaControle
         else
         {
             ctx.status(404);
-            ctx.result(FuncoesJson.gerarResponseErro(idTranca, "404", Retornos.NAO_ENCONTRADO));
+            ctx.result(FuncoesJson.gerarResponse(idTranca, "404", Retornos.NAO_ENCONTRADO));
         }
     }
     //endregion PUT Tranca
@@ -258,18 +270,18 @@ public class TrancaControle
                 TrancaServico.deleteTranca(tranca);
 
                 ctx.status(200);
-                ctx.result(FuncoesJson.gerarResponseErro(idTranca, "200", "Dados removidos"));
+                ctx.result(FuncoesJson.gerarResponse(idTranca, "200", "Dados removidos"));
             }
             else
             {
                 ctx.status(403);
-                ctx.result(FuncoesJson.gerarResponseErro(idTranca, "403", "Tranca com bicicleta não removida"));
+                ctx.result(FuncoesJson.gerarResponse(idTranca, "403", "Tranca com bicicleta não removida"));
             }
         }
         else
         {
             ctx.status(404);
-            ctx.result(FuncoesJson.gerarResponseErro(idTranca, "404", Retornos.NAO_ENCONTRADO));
+            ctx.result(FuncoesJson.gerarResponse(idTranca, "404", Retornos.NAO_ENCONTRADO));
         }
     }
     //endregion

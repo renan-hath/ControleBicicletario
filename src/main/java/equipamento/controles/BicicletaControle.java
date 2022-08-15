@@ -1,5 +1,7 @@
 package equipamento.controles;
 
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
 import equipamento.constantes.Endpoints;
 import equipamento.constantes.Retornos;
 import equipamento.constantes.Status;
@@ -14,7 +16,6 @@ import kong.unirest.Unirest;
 
 import java.util.Date;
 import java.util.List;
-import java.util.Map;
 
 public class BicicletaControle
 {
@@ -46,7 +47,7 @@ public class BicicletaControle
         else
         {
             ctx.status(404);
-            ctx.result(FuncoesJson.gerarResponseErro(idBicicleta, "404", Retornos.NAO_ENCONTRADO));
+            ctx.result(FuncoesJson.gerarResponse(idBicicleta, "404", Retornos.NAO_ENCONTRADO));
         }
     }
     //endregion GET Bicicleta
@@ -54,7 +55,11 @@ public class BicicletaControle
     //region POST Bicicleta
     public static void postBicicleta(Context ctx)
     {
-        Bicicleta response = BicicletaServico.postBicicleta(ctx.body());
+        String body = ctx.body();
+        Gson deserializador = new Gson();
+
+        Bicicleta bicicleta = deserializador.fromJson(body, Bicicleta.class);
+        Bicicleta response = BicicletaServico.postBicicleta(bicicleta);
 
         if (response != null)
         {
@@ -64,17 +69,19 @@ public class BicicletaControle
         else
         {
             ctx.status(422); // Unprocessable entity
-            ctx.result(FuncoesJson.gerarResponseErro("-", "422", Retornos.DADOS_INVALIDOS));
+            ctx.result(FuncoesJson.gerarResponse("-", "422", Retornos.DADOS_INVALIDOS));
         }
     }
 
     public static void postBicicleta_IntegrarNaRede(Context ctx)
     {
         String body = ctx.body();
+        JsonObject objJson = FuncoesJson.deserializarJson(body);
+        String idTranca = objJson.get("idTranca").getAsString();
+        String idBicicleta = objJson.get("idBicicleta").getAsString();
 
-        String[] tranca_e_Bicicleta = BicicletaServico.getTranca_e_Bicicleta(body);
-        Tranca       tranca = TrancaServico.getTranca(tranca_e_Bicicleta[0]);
-        Bicicleta bicicleta = BicicletaServico.getBicicleta(tranca_e_Bicicleta[1]);
+        Tranca       tranca = TrancaServico.getTranca(idTranca);
+        Bicicleta bicicleta = BicicletaServico.getBicicleta(idBicicleta);
         bicicleta.setStatus(Status.Bicicleta.NOVA);
 
         if (tranca != null)
@@ -93,32 +100,36 @@ public class BicicletaControle
                 // Chamada para o método POST /enviarEmail do microsserviço Externo
                 Unirest.post(Endpoints.MICROSSERVICO_EXTERNO_ENVIAREMAIL).body(bodyEmail).asJson().
                         ifFailure(response -> {
-                            ctx.result(FuncoesJson.gerarResponseErro(bicicleta.getId(), "500",
+                            ctx.result(FuncoesJson.gerarResponse(bicicleta.getId(), "500",
                                                                      response.getParsingError().toString()));
                      }).ifSuccess(response -> {
                             ctx.status(200);
-                            ctx.result(FuncoesJson.gerarResponseErro(bicicleta.getId(), "200",
-                                                                     Retornos.DADOS_CADASTRADOS));
+                            ctx.result(FuncoesJson.gerarResponse(bicicleta.getId(), "200",
+                                                                 Retornos.DADOS_CADASTRADOS));
                         });
             }
             else
             {
                 ctx.status(422);
-                ctx.result(FuncoesJson.gerarResponseErro(bicicleta.getId(), "422", Retornos.DADOS_INVALIDOS));
+                ctx.result(FuncoesJson.gerarResponse(bicicleta.getId(), "422", Retornos.DADOS_INVALIDOS));
             }
         }
         else
         {
             ctx.status(404);
-            ctx.result(FuncoesJson.gerarResponseErro("-", "404", Retornos.DADOS_INVALIDOS));
+            ctx.result(FuncoesJson.gerarResponse("-", "404", Retornos.DADOS_INVALIDOS));
         }
     }
 
     public static void postBicicleta_RetirarDaRede(Context ctx)
     {
-        String[] tranca_e_Bicicleta = BicicletaServico.getTranca_e_Bicicleta(ctx.body());
-        Bicicleta bicicleta = BicicletaServico.getBicicleta(tranca_e_Bicicleta[1]);
-        Tranca tranca = TrancaServico.getTranca(tranca_e_Bicicleta[0]);
+        String body = ctx.body();
+        JsonObject objJson = FuncoesJson.deserializarJson(body);
+        String idTranca = objJson.get("idTranca").getAsString();
+        String idBicicleta = objJson.get("idBicicleta").getAsString();
+
+        Tranca       tranca = TrancaServico.getTranca(idTranca);
+        Bicicleta bicicleta = BicicletaServico.getBicicleta(idBicicleta);
 
         if (tranca != null && bicicleta != null)
         {
@@ -136,25 +147,25 @@ public class BicicletaControle
                 // Chamada para o método POST /enviarEmail do microsserviço Externo
                 Unirest.post(Endpoints.MICROSSERVICO_EXTERNO_ENVIAREMAIL).body(bodyEmail).asJson().
                         ifFailure(response -> {
-                            ctx.result(FuncoesJson.gerarResponseErro(bicicleta.getId(), "500",
+                            ctx.result(FuncoesJson.gerarResponse(bicicleta.getId(), "500",
                                                                      response.getParsingError().toString()));
                      }).ifSuccess(response -> {
                             ctx.status(200);
-                            ctx.result(FuncoesJson.gerarResponseErro(bicicleta.getId(), "200",
+                            ctx.result(FuncoesJson.gerarResponse(bicicleta.getId(), "200",
                                                                      Retornos.DADOS_CADASTRADOS));
                         });
             }
             else
             {
                 ctx.status(422);
-                ctx.result(FuncoesJson.gerarResponseErro("-", "422",
+                ctx.result(FuncoesJson.gerarResponse("-", "422",
                         Retornos.NAO_ENCONTRADO + "ou não precisa de reparo"));
             }
         }
         else
         {
             ctx.status(400);
-            ctx.result(FuncoesJson.gerarResponseErro("-", "404", Retornos.NAO_ENCONTRADO));
+            ctx.result(FuncoesJson.gerarResponse("-", "404", Retornos.NAO_ENCONTRADO));
         }
     }
 
@@ -185,7 +196,7 @@ public class BicicletaControle
             if (statusBicicletaAusente)
             {
                 ctx.status(422);
-                ctx.result(FuncoesJson.gerarResponseErro(idBicicleta, "422", Retornos.DADOS_INVALIDOS));
+                ctx.result(FuncoesJson.gerarResponse(idBicicleta, "422", Retornos.DADOS_INVALIDOS));
             }
             else
             {
@@ -196,7 +207,7 @@ public class BicicletaControle
         else
         {
             ctx.status(404);
-            ctx.result(FuncoesJson.gerarResponseErro(idBicicleta, "404", Retornos.NAO_ENCONTRADO));
+            ctx.result(FuncoesJson.gerarResponse(idBicicleta, "404", Retornos.NAO_ENCONTRADO));
         }
     }
     //endregion POST Bicicleta
@@ -204,20 +215,22 @@ public class BicicletaControle
     //region PUT Bicicleta
     public static void putBicicleta(Context ctx)
     {
+        String body = ctx.body();
+        Gson deserializador = new Gson();
+
         String idBicicleta = ctx.pathParam(("id"));
         Bicicleta bicicleta = BicicletaServico.getBicicleta(idBicicleta);
+        Bicicleta bicicletaEditada = deserializador.fromJson(body, Bicicleta.class);
 
         if (bicicleta != null)
         {
-            Bicicleta bicicletaEditada = BicicletaServico.putBicicleta(ctx.body(), bicicleta);
-
             ctx.status(200);
-            ctx.json(bicicletaEditada);
+            ctx.json(BicicletaServico.putBicicleta(bicicletaEditada, bicicleta));
         }
         else
         {
             ctx.status(404);
-            ctx.result(FuncoesJson.gerarResponseErro(idBicicleta, "404", Retornos.NAO_ENCONTRADO));
+            ctx.result(FuncoesJson.gerarResponse(idBicicleta, "404", Retornos.NAO_ENCONTRADO));
         }
     }
     //endregion PUT Bicicleta
@@ -237,25 +250,25 @@ public class BicicletaControle
                     BicicletaServico.deleteBicicleta(bicicleta);
 
                     ctx.status(200);
-                    ctx.result(FuncoesJson.gerarResponseErro(idBicicleta, "200", "Dados removidos"));
+                    ctx.result(FuncoesJson.gerarResponse(idBicicleta, "200", "Dados removidos"));
                 }
                 else
                 {
                     ctx.status(403);
-                    ctx.result(FuncoesJson.gerarResponseErro(idBicicleta, "403", "Dados não removidos," +
+                    ctx.result(FuncoesJson.gerarResponse(idBicicleta, "403", "Dados não removidos," +
                                                                                                "bicicleta não aposentada"));
                 }
             }
             else
             {
                 ctx.status(403);
-                ctx.result(FuncoesJson.gerarResponseErro(idBicicleta, "403", "Bicicleta sem tranca"));
+                ctx.result(FuncoesJson.gerarResponse(idBicicleta, "403", "Bicicleta sem tranca"));
             }
         }
         else
         {
             ctx.status(404);
-            ctx.result(FuncoesJson.gerarResponseErro(idBicicleta, "404", Retornos.NAO_ENCONTRADO));
+            ctx.result(FuncoesJson.gerarResponse(idBicicleta, "404", Retornos.NAO_ENCONTRADO));
         }
     }
     //endregion DELETE Bicicleta
