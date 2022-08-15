@@ -12,11 +12,27 @@ public class Status
         EM_REPARO("Em reparo"),
         EXCLUIDA("Excluída");
 
-        private final String status;
+        private final String valor;
+
+        public String toString()
+        {
+            return valor;
+        }
+
+        public static String getNomePorValor(String valor)
+        {
+            for (Bicicleta statusBicicleta : Bicicleta.values())
+            {
+                if (statusBicicleta.toString().equals(valor))
+                    return statusBicicleta.name();
+            }
+
+            return null;
+        }
 
         private Bicicleta(String status)
         {
-            this.status = status;
+            this.valor = status;
         }
     }
 
@@ -30,11 +46,27 @@ public class Status
         EM_REPARO("Em reparo"),
         EXCLUIDA("Excluída");
 
-        private final String status;
+        private final String valor;
+
+        public String toString()
+        {
+            return valor;
+        }
+
+        public static String getNomePorValor(String valor)
+        {
+            for (Tranca statusTranca : Tranca.values())
+            {
+                if (statusTranca.toString().equals(valor))
+                    return statusTranca.name();
+            }
+
+            return null;
+        }
 
         private Tranca(String status)
         {
-            this.status = status;
+            this.valor = status;
         }
     }
 

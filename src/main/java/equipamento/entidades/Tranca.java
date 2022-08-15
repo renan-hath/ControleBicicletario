@@ -10,20 +10,20 @@ public class Tranca
     private String bicicleta;
     private Integer numero;
     private String localizacao;
-    private String anoDeFabricacao;
+    private String ano;
     private String modelo;
-    private Status.Tranca status;
+    private String status;
     //endregion Propriedades
 
     //region Construtor
-    public Tranca (Integer numero, String localizacao, String anoDeFabricacao, String modelo)
+    public Tranca (Integer numero, String localizacao, String ano, String modelo)
     {
         this.id = UUID.randomUUID().toString();
         this.numero = numero;
         this.localizacao = localizacao;
-        this.anoDeFabricacao = anoDeFabricacao;
+        this.ano = ano;
         this.modelo = modelo;
-        this.status = Status.Tranca.NOVA;
+        this.status = Status.Tranca.NOVA.toString();
     }
     //endregion Construtor
 
@@ -68,14 +68,14 @@ public class Tranca
         this.localizacao = localizacao;
     }
 
-    public String getAnoDeFabricacao()
+    public String getAno()
     {
-        return anoDeFabricacao;
+        return ano;
     }
 
-    public void setAnoDeFabricacao(String anoDeFabricacao)
+    public void setAno(String ano)
     {
-        this.anoDeFabricacao = anoDeFabricacao;
+        this.ano = ano;
     }
 
     public String getModelo()
@@ -88,14 +88,14 @@ public class Tranca
         this.modelo = modelo;
     }
 
-    public Status.Tranca getStatus()
+    public String getStatus()
     {
         return status;
     }
 
     public void setStatus(Status.Tranca status)
     {
-        this.status = status;
+        this.status = status.toString();
     }
     //endregion Getters e setters
 }

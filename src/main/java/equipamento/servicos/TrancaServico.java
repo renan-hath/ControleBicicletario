@@ -2,12 +2,14 @@ package equipamento.servicos;
 
 import com.google.gson.Gson;
 import equipamento.constantes.FormatoDados;
+import equipamento.constantes.Mocks;
 import equipamento.constantes.Status;
 import equipamento.entidades.Tranca;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 public class TrancaServico
 {
@@ -22,9 +24,9 @@ public class TrancaServico
     //region Métodos do serviço Tranca
 
     //region GET Tranca
-    public static String getTrancas()
+    public static List<Tranca> getTrancas()
     {
-        return trancas.toString();
+        return trancas;
     }
 
     public static Tranca getTranca(String idTranca)
@@ -58,10 +60,10 @@ public class TrancaServico
         Gson deserializador = new Gson();
         Tranca tranca = deserializador.fromJson(body, Tranca.class);
 
-        if (FormatoDados.NUMERO_ENTIDADE.matcher(tranca.getAnoDeFabricacao()).matches())
+        if (FormatoDados.NUMERO_ENTIDADE.matcher(tranca.getAno()).matches())
         {
             Tranca novaTranca = new Tranca(tranca.getNumero(), tranca.getLocalizacao(),
-                                           tranca.getAnoDeFabricacao(), tranca.getModelo());
+                                           tranca.getAno(), tranca.getModelo());
 
             return novaTranca;
         }
@@ -83,10 +85,10 @@ public class TrancaServico
             trancaEditada.setNumero(tranca.getNumero());
 
         if (trancaEditada.getStatus() == null)
-            trancaEditada.setStatus(tranca.getStatus());
+            trancaEditada.setStatus(Status.Tranca.valueOf(Status.Tranca.getNomePorValor(tranca.getStatus())));
 
-        if (trancaEditada.getAnoDeFabricacao() == null)
-            trancaEditada.setAnoDeFabricacao(tranca.getAnoDeFabricacao());
+        if (trancaEditada.getAno() == null)
+            trancaEditada.setAno(tranca.getAno());
 
         if (trancaEditada.getModelo() == null)
             trancaEditada.setModelo(tranca.getModelo());
@@ -127,12 +129,31 @@ public class TrancaServico
     //endregion DELETE Tranca
 
     //region Mocks
-    public static Tranca getTranca_mock()
+    public static Tranca getTranca1_mock()
     {
-        deleteTrancas();
+        Tranca tranca_mock = new Tranca(Mocks.TRANCA1_NUMERO, Mocks.TRANCA1_LOCALIZACAO,
+                                        Mocks.TRANCA1_ANO, Mocks.TRANCA1_MODELO);
+        tranca_mock.setStatus(Status.Tranca.APOSENTADA);
+        postTranca(tranca_mock);
 
-        Tranca tranca_mock = new Tranca(9999, "coordenadas mockadas",
-                                        "1000", "modelo mockado");
+        return tranca_mock;
+    }
+
+    public static Tranca getTranca2_mock()
+    {
+        Tranca tranca_mock = new Tranca(Mocks.TRANCA2_NUMERO, Mocks.TRANCA2_LOCALIZACAO,
+                Mocks.TRANCA2_ANO, Mocks.TRANCA2_MODELO);
+        tranca_mock.setStatus(Status.Tranca.APOSENTADA);
+        postTranca(tranca_mock);
+
+        return tranca_mock;
+    }
+
+    public static Tranca getTranca3_mock()
+    {
+        Tranca tranca_mock = new Tranca(Mocks.TRANCA3_NUMERO, Mocks.TRANCA3_LOCALIZACAO,
+                Mocks.TRANCA3_ANO, Mocks.TRANCA3_MODELO);
+        tranca_mock.setStatus(Status.Tranca.APOSENTADA);
         postTranca(tranca_mock);
 
         return tranca_mock;
@@ -148,7 +169,8 @@ public class TrancaServico
     {
         for (int i = 0; i < trancas.size(); i++)
         {
-            if (trancas.get(i).getIdBicicleta().equals(idBicicleta))
+            if (trancas.get(i).getIdBicicleta() != null &&
+                trancas.get(i).getIdBicicleta().equals(idBicicleta))
             {
                 return true;
             }

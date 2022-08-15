@@ -1,8 +1,8 @@
 package equipamento.servicos;
 
-import aluguel.servicos.DevolucaoServico;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+import equipamento.constantes.Endpoints;
 import equipamento.constantes.FormatoDados;
 import equipamento.constantes.Mocks;
 import equipamento.constantes.Status;
@@ -10,9 +10,11 @@ import equipamento.entidades.Bicicleta;
 import equipamento.entidades.Totem;
 import equipamento.entidades.Tranca;
 import equipamento.util.FuncoesJson;
+import kong.unirest.Unirest;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 public class BicicletaServico
@@ -28,9 +30,9 @@ public class BicicletaServico
     //region Métodos do serviço Bicicleta
 
     //region GET Bicicleta
-    public static String getBicicletas()
+    public static List<Bicicleta> getBicicletas()
     {
-        return bicicletas.toString();
+        return bicicletas;
     }
 
     public static Bicicleta getBicicleta(String idBicicleta)
@@ -106,7 +108,7 @@ public class BicicletaServico
             bicicletaEditada.setAno(bicicleta.getAno());
 
         if (bicicletaEditada.getStatus() == null)
-            bicicletaEditada.setStatus(bicicleta.getStatus());
+            bicicletaEditada.setStatus(Status.Bicicleta.valueOf(Status.Bicicleta.getNomePorValor(bicicleta.getStatus())));
 
         atualizarListaDeBicicletas(bicicletaEditada);
         TotemServico.putBicicletaRedeDeTotens(bicicletaEditada);
@@ -127,6 +129,13 @@ public class BicicletaServico
     //endregion PUT Bicicleta
 
     //region DELETE Bicicleta
+    public static void deleteEntidades()
+    {
+        BicicletaServico.deleteBicicletas();
+        TrancaServico.deleteTrancas();
+        TotemServico.deleteTotens();
+    }
+
     public static void deleteBicicletas()
     {
         bicicletas.clear();
@@ -147,8 +156,8 @@ public class BicicletaServico
 
     public static boolean validaStatusTrancaBicicleta(Tranca tranca, Bicicleta bicicleta)
     {
-        Status.Tranca statusTranca = tranca.getStatus();
-        Status.Bicicleta statusBicicleta = bicicleta.getStatus();
+        Status.Tranca statusTranca = Status.Tranca.valueOf(Status.Tranca.getNomePorValor(tranca.getStatus()));
+        Status.Bicicleta statusBicicleta = Status.Bicicleta.valueOf(Status.Bicicleta.getNomePorValor(bicicleta.getStatus()));
 
         if (statusTranca.equals(Status.Tranca.LIVRE) && statusBicicleta.equals(Status.Bicicleta.NOVA)
                                                      || statusBicicleta.equals(Status.Bicicleta.EM_REPARO)
@@ -161,7 +170,8 @@ public class BicicletaServico
                                 "\"idBicicleta\": \"" + bicicleta.getId() + "\"" +
                               "}";
 
-                DevolucaoServico.postDevolucao(body);
+                // Chamada para o método POST /devolucao do microsserviço Devolução
+                Unirest.post(Endpoints.MICROSSERVICO_ALUGUEL_DEVOLUCAO).body(body).asJson();
             }
 
             return true;
@@ -178,30 +188,65 @@ public class BicicletaServico
     }
 
     //region Mocks
-    public static Bicicleta getBicicleta_mock()
+    public static Bicicleta getBicicleta1_mock()
     {
-        deleteBicicletas();
-
-        Bicicleta bicicleta_mock = new Bicicleta(Mocks.BICICLETA_MARCA, Mocks.BICICLETA_MODELO,
-                Mocks.BICICLETA_ANO, 9999);
+        Bicicleta bicicleta_mock = new Bicicleta(Mocks.BICICLETA1_MARCA, Mocks.BICICLETA1_MODELO,
+                Mocks.BICICLETA1_ANO, Mocks.BICICLETA1_NUMERO);
         bicicleta_mock.setStatus(Status.Bicicleta.APOSENTADA);
         bicicletas.add(bicicleta_mock);
 
         return bicicleta_mock;
     }
 
-    public static String getTrancaBicicleta_mock()
+    public static Bicicleta getBicicleta2_mock()
     {
-        Bicicleta bicicleta_mock = new Bicicleta(Mocks.BICICLETA_MARCA, Mocks.BICICLETA_MODELO,
-                Mocks.BICICLETA_ANO, 9999);
+        Bicicleta bicicleta_mock = new Bicicleta(Mocks.BICICLETA2_MARCA, Mocks.BICICLETA2_MODELO,
+                Mocks.BICICLETA2_ANO, Mocks.BICICLETA2_NUMERO);
+        bicicleta_mock.setStatus(Status.Bicicleta.APOSENTADA);
         bicicletas.add(bicicleta_mock);
 
-        Tranca tranca_mock = new Tranca(8888, Mocks.LOCALIZACAO, Mocks.BICICLETA_ANO,
-                Mocks.BICICLETA_MODELO);
+        return bicicleta_mock;
+    }
+
+    public static Bicicleta getBicicleta3_mock()
+    {
+        Bicicleta bicicleta_mock = new Bicicleta(Mocks.BICICLETA3_MARCA, Mocks.BICICLETA3_MODELO,
+                Mocks.BICICLETA3_ANO, Mocks.BICICLETA3_NUMERO);
+        bicicleta_mock.setStatus(Status.Bicicleta.APOSENTADA);
+        bicicletas.add(bicicleta_mock);
+
+        return bicicleta_mock;
+    }
+
+    public static Bicicleta getBicicletaErro_mock()
+    {
+        Bicicleta bicicleta_mock = new Bicicleta(Mocks.BICICLETA1_MARCA, Mocks.BICICLETA1_MODELO,
+                Mocks.ANO_ERRO, Mocks.BICICLETA1_NUMERO);
+        bicicleta_mock.setStatus(Status.Bicicleta.APOSENTADA);
+        bicicletas.add(bicicleta_mock);
+
+        return bicicleta_mock;
+    }
+
+    public static void setBicicleta_mock(String marca, String modelo, String ano, Integer numero)
+    {
+        Bicicleta bicicleta_mock = new Bicicleta(marca, modelo, ano, numero);
+        bicicleta_mock.setStatus(Status.Bicicleta.APOSENTADA);
+        bicicletas.add(bicicleta_mock);
+    }
+
+    public static Map<String, String> getTrancaBicicleta_mock()
+    {
+        Bicicleta bicicleta_mock = new Bicicleta(Mocks.BICICLETA1_MARCA, Mocks.BICICLETA1_MODELO,
+                Mocks.BICICLETA1_ANO, 9999);
+        bicicletas.add(bicicleta_mock);
+
+        Tranca tranca_mock = new Tranca(8888, Mocks.TRANCA1_LOCALIZACAO, Mocks.BICICLETA1_ANO,
+                Mocks.BICICLETA1_MODELO);
         tranca_mock.setStatus(Status.Tranca.LIVRE);
         TrancaServico.postTranca(tranca_mock);
 
-        Totem totem_mock = new Totem(Mocks.LOCALIZACAO);
+        Totem totem_mock = new Totem(Mocks.TRANCA1_LOCALIZACAO);
         totem_mock.addTranca(tranca_mock);
         TotemServico.postTotem(totem_mock);
 
@@ -209,38 +254,28 @@ public class BicicletaServico
         itens.put("idTranca", tranca_mock.getId());
         itens.put("idBicicleta", bicicleta_mock.getId());
 
-        String response = FuncoesJson.serializarJson(itens);
-        return response;
+        return itens;
     }
 
-    public static Object adicionarMock(String obj)
+    public static Object getObject_mock(String obj, Bicicleta bicicleta, Tranca tranca)
     {
-        deleteBicicletas();
-        TrancaServico.deleteTrancas();
-        TotemServico.deleteTotens();
+        tranca.setBicicleta(bicicleta.getId());
 
-        Bicicleta bicicleta_mock = new Bicicleta(Mocks.BICICLETA_MARCA, Mocks.BICICLETA_MODELO,
-                Mocks.BICICLETA_ANO, 9999);
-        bicicletas.add(bicicleta_mock);
-
-        Tranca tranca_mock = new Tranca(8888, Mocks.LOCALIZACAO, Mocks.BICICLETA_ANO,
-                Mocks.BICICLETA_MODELO);
-        tranca_mock.setBicicleta(bicicleta_mock.getId());
-        TrancaServico.postTranca(tranca_mock);
-        Totem totem_mock = new Totem(Mocks.LOCALIZACAO);
-        totem_mock.addBicicleta(bicicleta_mock);
-        totem_mock.addTranca(tranca_mock);
+        Totem totem_mock = new Totem(tranca.getLocalizacao());
+        totem_mock.addBicicleta(bicicleta);
+        totem_mock.addTranca(tranca);
         TotemServico.postTotem(totem_mock);
 
-        if (obj.equals("bicicleta"))
-            return bicicletas.get(bicicletas.size() - 1);
-        else if (obj.equals("tranca"))
-            return TrancaServico.getTranca(TrancaServico.getTamanhoListaTrancas() - 1);
-
-        else if (obj.equals("totem"))
-            return TotemServico.getTotem(TotemServico.getTamanhoRedeTotens() - 1);
-        else
-            return null;
+        switch (obj) {
+            case "bicicleta":
+                return bicicletas.get(bicicletas.size() - 1);
+            case "tranca":
+                return TrancaServico.getTranca(TrancaServico.getTamanhoListaTrancas() - 1);
+            case "totem":
+                return TotemServico.getTotem(TotemServico.getTamanhoRedeTotens() - 1);
+            default:
+                return null;
+        }
     }
     //endregion Mocks
 

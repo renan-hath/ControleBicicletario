@@ -36,7 +36,7 @@ public class TotemControle
             trancasTotem = totem.getTrancas();
 
             ctx.status(200);
-            ctx.result(trancasTotem.toString());
+            ctx.json(trancasTotem);
         }
         else
         {
@@ -56,7 +56,7 @@ public class TotemControle
             bicicletasTotem = totem.getBicicletas();
 
             ctx.status(200);
-            ctx.result(bicicletasTotem.toString());
+            ctx.json(bicicletasTotem);
         }
         else
         {
@@ -75,7 +75,7 @@ public class TotemControle
         TotemServico.postTotem(novoTotem);
 
         ctx.status(200);
-        ctx.result(TotemServico.gerarResponsePostTotem(novoTotem));
+        ctx.json(novoTotem);
     }
     //endregion POST Totem
 
@@ -90,7 +90,7 @@ public class TotemControle
             Totem totemEditado = TotemServico.putTotem(ctx.body(), totem);
 
             ctx.status(200);
-            ctx.result(totemEditado.toString());
+            ctx.json(totemEditado);
         }
         else
         {

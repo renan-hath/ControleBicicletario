@@ -1,17 +1,20 @@
 package equipamento.controles;
 
+import equipamento.constantes.Endpoints;
 import equipamento.constantes.Retornos;
 import equipamento.constantes.Status;
 import equipamento.entidades.Bicicleta;
 import equipamento.entidades.Tranca;
 import equipamento.servicos.TotemServico;
-import externo.servicos.EnviarEmailServico;
 import io.javalin.http.Context;
 import equipamento.servicos.BicicletaServico;
 import equipamento.servicos.TrancaServico;
 import equipamento.util.FuncoesJson;
+import kong.unirest.Unirest;
 
 import java.util.Date;
+import java.util.List;
+import java.util.Map;
 
 public class BicicletaControle
 {
@@ -24,8 +27,10 @@ public class BicicletaControle
     //region GET Bicicleta
     public static void getBicicletas(Context ctx)
     {
+        List<Bicicleta> bicicletas = BicicletaServico.getBicicletas();
+
         ctx.status(200); // OK
-        ctx.result(BicicletaServico.getBicicletas());
+        ctx.json(bicicletas);
     }
 
     public static void getBicicleta(Context ctx)
@@ -36,7 +41,7 @@ public class BicicletaControle
         if (bicicleta != null)
         {
             ctx.status(200);
-            ctx.result(bicicleta.toString());
+            ctx.json(bicicleta);
         }
         else
         {
@@ -84,7 +89,17 @@ public class BicicletaControle
                 String bodyEmail = TotemServico.montarEmail_BicicletaRedeDeTotens("emailCiclista@mockado.com",
                                    "Inclusão", new Date(System.currentTimeMillis()), bicicleta.getNumero(),
                                     tranca.getNumero());
-                EnviarEmailServico.notificarViaEmail(bodyEmail);
+
+                // Chamada para o método POST /enviarEmail do microsserviço Externo
+                Unirest.post(Endpoints.MICROSSERVICO_EXTERNO_ENVIAREMAIL).body(bodyEmail).asJson().
+                        ifFailure(response -> {
+                            ctx.result(FuncoesJson.gerarResponseErro(bicicleta.getId(), "500",
+                                                                     response.getParsingError().toString()));
+                     }).ifSuccess(response -> {
+                            ctx.status(200);
+                            ctx.result(FuncoesJson.gerarResponseErro(bicicleta.getId(), "200",
+                                                                     Retornos.DADOS_CADASTRADOS));
+                        });
             }
             else
             {
@@ -107,7 +122,7 @@ public class BicicletaControle
 
         if (tranca != null && bicicleta != null)
         {
-            if (bicicleta.getStatus().equals(Status.Bicicleta.REPARO_SOLICITADO)
+            if (bicicleta.getStatus().equals(Status.Bicicleta.REPARO_SOLICITADO.toString())
                     && tranca.getIdBicicleta().equals(bicicleta.getId()))
             {
                 tranca.setStatus(Status.Tranca.LIVRE);
@@ -117,7 +132,17 @@ public class BicicletaControle
                 String bodyEmail = TotemServico.montarEmail_BicicletaRedeDeTotens("emailCiclista@mockado.com",
                         "Retirada", new Date(System.currentTimeMillis()), bicicleta.getNumero(),
                         tranca.getNumero());
-                EnviarEmailServico.notificarViaEmail(bodyEmail);
+
+                // Chamada para o método POST /enviarEmail do microsserviço Externo
+                Unirest.post(Endpoints.MICROSSERVICO_EXTERNO_ENVIAREMAIL).body(bodyEmail).asJson().
+                        ifFailure(response -> {
+                            ctx.result(FuncoesJson.gerarResponseErro(bicicleta.getId(), "500",
+                                                                     response.getParsingError().toString()));
+                     }).ifSuccess(response -> {
+                            ctx.status(200);
+                            ctx.result(FuncoesJson.gerarResponseErro(bicicleta.getId(), "200",
+                                                                     Retornos.DADOS_CADASTRADOS));
+                        });
             }
             else
             {
@@ -165,7 +190,7 @@ public class BicicletaControle
             else
             {
                 ctx.status(200);
-                ctx.result(bicicleta.toString());
+                ctx.json(bicicleta);
             }
         }
         else
@@ -187,7 +212,7 @@ public class BicicletaControle
             Bicicleta bicicletaEditada = BicicletaServico.putBicicleta(ctx.body(), bicicleta);
 
             ctx.status(200);
-            ctx.result(bicicletaEditada.toString());
+            ctx.json(bicicletaEditada);
         }
         else
         {
@@ -207,7 +232,7 @@ public class BicicletaControle
         {
             if (TrancaServico.trancaPossuiBicicleta(idBicicleta))
             {
-                if (bicicleta.getStatus().equals(Status.Bicicleta.APOSENTADA))
+                if (bicicleta.getStatus().equals(Status.Bicicleta.APOSENTADA.toString()))
                 {
                     BicicletaServico.deleteBicicleta(bicicleta);
 

@@ -11,7 +11,7 @@ public class Bicicleta
     private String modelo;
     private String ano;
     private Integer numero;
-    private Status.Bicicleta status;
+    private String status;
     //endregion Propriedades
 
     //region Construtor
@@ -22,7 +22,7 @@ public class Bicicleta
         this.modelo = modelo;
         this.ano = ano;
         this.numero = numero;
-        this.status = Status.Bicicleta.NOVA;
+        this.status = Status.Bicicleta.NOVA.toString();
     }
     //endregion Construtor
 
@@ -77,14 +77,14 @@ public class Bicicleta
         this.numero = numero;
     }
 
-    public Status.Bicicleta getStatus()
+    public String getStatus()
     {
         return status;
     }
 
     public void setStatus(Status.Bicicleta status)
     {
-        this.status = status;
+        this.status = status.toString();
     }
     //endregion Getters e setters
 }

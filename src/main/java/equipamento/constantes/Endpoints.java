@@ -17,4 +17,7 @@ public class Endpoints
     public static final String ENDERECO = "http://localhost:";
     public static final String PORTA = "7010/";
     public static final String LOCALHOST = ENDERECO + PORTA;
+
+    public static final String MICROSSERVICO_ALUGUEL_DEVOLUCAO = "https://scb-pm.herokuapp.com/devolucao";
+    public static final String MICROSSERVICO_EXTERNO_ENVIAREMAIL = "https://pm-externo.herokuapp.com/enviarEmail";
 }

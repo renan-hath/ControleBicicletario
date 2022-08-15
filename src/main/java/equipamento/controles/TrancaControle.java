@@ -1,5 +1,6 @@
 package equipamento.controles;
 
+import equipamento.constantes.Endpoints;
 import equipamento.constantes.Retornos;
 import equipamento.constantes.Status;
 import equipamento.entidades.Bicicleta;
@@ -8,10 +9,11 @@ import equipamento.servicos.BicicletaServico;
 import equipamento.servicos.TotemServico;
 import equipamento.servicos.TrancaServico;
 import equipamento.util.FuncoesJson;
-import externo.servicos.EnviarEmailServico;
 import io.javalin.http.Context;
+import kong.unirest.Unirest;
 
 import java.util.Date;
+import java.util.List;
 
 public class TrancaControle
 {
@@ -24,7 +26,9 @@ public class TrancaControle
     //region GET Tranca
     public static void getTrancas(Context ctx)
     {
-        ctx.result(TrancaServico.getTrancas());
+        List<Tranca> trancas = TrancaServico.getTrancas();
+
+        ctx.json(trancas);
     }
 
     public static void getTranca(Context ctx)
@@ -35,7 +39,7 @@ public class TrancaControle
         if (tranca != null)
         {
             ctx.status(200);
-            ctx.result(tranca.toString());
+            ctx.json(tranca);
         }
         else
         {
@@ -56,7 +60,7 @@ public class TrancaControle
             if (bicicleta != null)
             {
                 ctx.status(200);
-                ctx.result(bicicleta.toString());
+                ctx.json(bicicleta);
             }
             else
             {
@@ -106,7 +110,17 @@ public class TrancaControle
 
             String bodyEmail = TrancaServico.montarEmail_TrancaRedeDeTotens("emailFuncionario@mockado.com",
                     "Inclusão", new Date(System.currentTimeMillis()), tranca.getNumero(), "numMatriculaFuncionarioMockado");
-            EnviarEmailServico.notificarViaEmail(bodyEmail);
+
+            // Chamada para o método POST /enviarEmail do microsserviço Externo
+            Unirest.post(Endpoints.MICROSSERVICO_EXTERNO_ENVIAREMAIL).body(bodyEmail).asJson().
+                    ifFailure(response -> {
+                        ctx.result(FuncoesJson.gerarResponseErro(tranca.getIdBicicleta(), "500",
+                                                                 response.getParsingError().toString()));
+                 }).ifSuccess(response -> {
+                        ctx.status(200);
+                        ctx.result(FuncoesJson.gerarResponseErro(tranca.getIdBicicleta(), "200",
+                                                                 Retornos.DADOS_CADASTRADOS));
+                    });
         }
         else
         {
@@ -126,13 +140,24 @@ public class TrancaControle
         {
             if (tranca.getIdBicicleta() != null)
             {
-                if (tranca.getStatus().equals(Status.Tranca.REPARO_SOLICITADO))
+                if (tranca.getStatus().equals(Status.Tranca.REPARO_SOLICITADO.toString()))
                 {
                     TotemServico.postTranca_RetirarDaRedeDeTotens(tranca);
 
                     String bodyEmail = TrancaServico.montarEmail_TrancaRedeDeTotens("emailFuncionario@mockado.com",
-                            "Retirada", new Date(System.currentTimeMillis()), tranca.getNumero(), "numMatriculaFuncionarioMockado");
-                    EnviarEmailServico.notificarViaEmail(bodyEmail);
+                                                                           "Retirada", new Date(System.currentTimeMillis()),
+                                                                                    tranca.getNumero(), "numMatriculaFuncionarioMockado");
+
+                    // Chamada para o método POST /enviarEmail do microsserviço Externo
+                    Unirest.post(Endpoints.MICROSSERVICO_EXTERNO_ENVIAREMAIL).body(bodyEmail).asJson().
+                            ifFailure(response -> {
+                                ctx.result(FuncoesJson.gerarResponseErro(tranca.getIdBicicleta(), "500",
+                                                                         response.getParsingError().toString()));
+                         }).ifSuccess(response -> {
+                                ctx.status(200);
+                                ctx.result(FuncoesJson.gerarResponseErro(tranca.getIdBicicleta(), "200",
+                                                                         Retornos.DADOS_CADASTRADOS));
+                            });
                 }
                 else
                 {
@@ -186,7 +211,7 @@ public class TrancaControle
             else
             {
                 ctx.status(200);
-                ctx.result(tranca.toString());
+                ctx.json(tranca);
             }
         }
         else
@@ -210,7 +235,7 @@ public class TrancaControle
             TotemServico.putTrancaRedeDeTotens(trancaEditada);
 
             ctx.status(200);
-            ctx.result(trancaEditada.toString());
+            ctx.json(trancaEditada);
         }
         else
         {

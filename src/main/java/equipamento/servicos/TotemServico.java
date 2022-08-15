@@ -234,9 +234,7 @@ public class TotemServico
     //region Mocks
     public static Totem getTotem_mock()
     {
-        deleteTotens();
-
-        Totem totem_mock = new Totem(Mocks.LOCALIZACAO);
+        Totem totem_mock = new Totem(Mocks.TRANCA1_LOCALIZACAO);
         postTotem(totem_mock);
 
         return totem_mock;
@@ -244,8 +242,10 @@ public class TotemServico
 
     public static String getTrancaTotem_mock()
     {
+        BicicletaServico.deleteEntidades();
+
         Totem totem_mock = getTotem_mock();
-        Tranca tranca_mock = TrancaServico.getTranca_mock();
+        Tranca tranca_mock = TrancaServico.getTranca1_mock();
         tranca_mock.setStatus(Status.Tranca.LIVRE);
 
         totem_mock.addTranca(tranca_mock);
