@@ -4,7 +4,7 @@ import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import equipamento.constantes.Endpoints;
 import equipamento.constantes.Mocks;
-import equipamento.constantes.Retornos;
+import equipamento.constantes.DadosJson;
 import equipamento.constantes.Status;
 import equipamento.modelos.Bicicleta;
 import equipamento.modelos.Tranca;
@@ -47,7 +47,7 @@ public class TrancaControle
         else
         {
             ctx.status(404);
-            ctx.result(FuncoesJson.gerarResponse(idTranca, "404", Retornos.NAO_ENCONTRADO));
+            ctx.result(FuncoesJson.gerarResponse(idTranca, "404", DadosJson.NAO_ENCONTRADO));
         }
     }
 
@@ -68,13 +68,13 @@ public class TrancaControle
             else
             {
                 ctx.status(404);
-                ctx.result(FuncoesJson.gerarResponse(idTranca, "404", Retornos.NAO_ENCONTRADO));
+                ctx.result(FuncoesJson.gerarResponse(idTranca, "404", DadosJson.NAO_ENCONTRADO));
             }
         }
         else
         {
             ctx.status(422);
-            ctx.result(FuncoesJson.gerarResponse(idTranca, "422", Retornos.DADOS_INVALIDOS));
+            ctx.result(FuncoesJson.gerarResponse(idTranca, "422", DadosJson.DADOS_INVALIDOS));
         }
     }
     //endregion GET Tranca
@@ -97,7 +97,7 @@ public class TrancaControle
         else
         {
             ctx.status(422);
-            ctx.result(FuncoesJson.gerarResponse("-", "422", Retornos.DADOS_INVALIDOS));
+            ctx.result(FuncoesJson.gerarResponse("-", "422", DadosJson.DADOS_INVALIDOS));
         }
     }
 
@@ -126,13 +126,13 @@ public class TrancaControle
                  }).ifSuccess(response -> {
                         ctx.status(200);
                         ctx.result(FuncoesJson.gerarResponse(tranca.getIdBicicleta(), "200",
-                                                                 Retornos.DADOS_CADASTRADOS));
+                                                                 DadosJson.DADOS_CADASTRADOS));
                     });
         }
         else
         {
             ctx.status(422);
-            ctx.result(FuncoesJson.gerarResponse(idTranca, "422", Retornos.DADOS_INVALIDOS));
+            ctx.result(FuncoesJson.gerarResponse(idTranca, "422", DadosJson.DADOS_INVALIDOS));
         }
     }
 
@@ -164,7 +164,7 @@ public class TrancaControle
                          }).ifSuccess(response -> {
                                 ctx.status(200);
                                 ctx.result(FuncoesJson.gerarResponse(tranca.getIdBicicleta(), "200",
-                                                                         Retornos.DADOS_CADASTRADOS));
+                                                                         DadosJson.DADOS_CADASTRADOS));
                             });
                 }
                 else
@@ -181,7 +181,7 @@ public class TrancaControle
         else
         {
             ctx.status(422);
-            ctx.result(FuncoesJson.gerarResponse(idTranca, "422", Retornos.DADOS_INVALIDOS));
+            ctx.result(FuncoesJson.gerarResponse(idTranca, "422", DadosJson.DADOS_INVALIDOS));
         }
     }
 
@@ -214,7 +214,7 @@ public class TrancaControle
             if (statusTrancaAusente)
             {
                 ctx.status(422);
-                ctx.result(FuncoesJson.gerarResponse(idTranca, "422", Retornos.DADOS_INVALIDOS));
+                ctx.result(FuncoesJson.gerarResponse(idTranca, "422", DadosJson.DADOS_INVALIDOS));
             }
             else
             {
@@ -225,7 +225,7 @@ public class TrancaControle
         else
         {
             ctx.status(404);
-            ctx.result(FuncoesJson.gerarResponse(idTranca, "404", Retornos.NAO_ENCONTRADO));
+            ctx.result(FuncoesJson.gerarResponse(idTranca, "404", DadosJson.NAO_ENCONTRADO));
         }
     }
     //endregion POST Tranca
@@ -252,7 +252,7 @@ public class TrancaControle
         else
         {
             ctx.status(404);
-            ctx.result(FuncoesJson.gerarResponse(idTranca, "404", Retornos.NAO_ENCONTRADO));
+            ctx.result(FuncoesJson.gerarResponse(idTranca, "404", DadosJson.NAO_ENCONTRADO));
         }
     }
     //endregion PUT Tranca
@@ -281,7 +281,7 @@ public class TrancaControle
         else
         {
             ctx.status(404);
-            ctx.result(FuncoesJson.gerarResponse(idTranca, "404", Retornos.NAO_ENCONTRADO));
+            ctx.result(FuncoesJson.gerarResponse(idTranca, "404", DadosJson.NAO_ENCONTRADO));
         }
     }
     //endregion

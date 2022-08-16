@@ -5,6 +5,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.reflect.TypeToken;
+import equipamento.constantes.DadosJson;
 import equipamento.constantes.FormatoDados;
 import equipamento.modelos.Bicicleta;
 import equipamento.modelos.Totem;
@@ -135,7 +136,7 @@ public class FuncoesJson
         String request;
 
         dadosRequest.put("email", emailCiclista);
-        dadosRequest.put("mensagem", operacao + " da Bicicleta " + numeroBicicleta + " de tranca " +
+        dadosRequest.put(DadosJson.MENSAGEM, operacao + " da Bicicleta " + numeroBicicleta + " de tranca " +
                          numeroTranca + " na rede de Totens, na data " + dateFormater.format(dataHora));
 
         request = serializarJson(dadosRequest);
@@ -151,7 +152,7 @@ public class FuncoesJson
         String request;
 
         dadosRequest.put("email", emailFuncionario);
-        dadosRequest.put("mensagem", operacao + " da Tranca " + numeroTranca + " na rede de Totens, " +
+        dadosRequest.put(DadosJson.MENSAGEM, operacao + " da Tranca " + numeroTranca + " na rede de Totens, " +
                          "pelo reparador de matrícula " + matriculaFuncionario + " na data " +
                          dateFormater.format(dataHora));
 
@@ -167,7 +168,7 @@ public class FuncoesJson
 
         dadosErro.put("id", idEntidade);
         dadosErro.put("codigo", codigoResponse);
-        dadosErro.put("mensagem", mensagemErro);
+        dadosErro.put(DadosJson.MENSAGEM, mensagemErro);
 
         response = serializarJson(dadosErro);
 

@@ -1,7 +1,7 @@
 package equipamento.controles;
 
 import com.google.gson.Gson;
-import equipamento.constantes.Retornos;
+import equipamento.constantes.DadosJson;
 import equipamento.modelos.Bicicleta;
 import equipamento.modelos.Totem;
 import equipamento.modelos.Tranca;
@@ -45,7 +45,7 @@ public class TotemControle
         else
         {
             ctx.status(400);
-            ctx.result(FuncoesJson.gerarResponse(idTotem, "404", Retornos.NAO_ENCONTRADO));
+            ctx.result(FuncoesJson.gerarResponse(idTotem, "404", DadosJson.NAO_ENCONTRADO));
         }
     }
 
@@ -65,7 +65,7 @@ public class TotemControle
         else
         {
             ctx.status(404);
-            ctx.result(FuncoesJson.gerarResponse(idTotem, "404", Retornos.NAO_ENCONTRADO));
+            ctx.result(FuncoesJson.gerarResponse(idTotem, "404", DadosJson.NAO_ENCONTRADO));
         }
     }
     //endregion GET Totem
@@ -103,7 +103,7 @@ public class TotemControle
         else
         {
             ctx.status(404);
-            ctx.result(FuncoesJson.gerarResponse(idTotem, "404", Retornos.NAO_ENCONTRADO));
+            ctx.result(FuncoesJson.gerarResponse(idTotem, "404", DadosJson.NAO_ENCONTRADO));
         }
     }
     //endregion PUT Totem
@@ -132,7 +132,7 @@ public class TotemControle
         else
         {
             ctx.status(404);
-            ctx.result(FuncoesJson.gerarResponse(idTotem, "404", Retornos.NAO_ENCONTRADO));
+            ctx.result(FuncoesJson.gerarResponse(idTotem, "404", DadosJson.NAO_ENCONTRADO));
         }
     }
     //endregion DELETE Totem

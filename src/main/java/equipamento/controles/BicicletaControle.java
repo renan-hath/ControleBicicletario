@@ -4,7 +4,7 @@ import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import equipamento.constantes.Endpoints;
 import equipamento.constantes.Mocks;
-import equipamento.constantes.Retornos;
+import equipamento.constantes.DadosJson;
 import equipamento.constantes.Status;
 import equipamento.modelos.Bicicleta;
 import equipamento.modelos.Tranca;
@@ -48,7 +48,7 @@ public class BicicletaControle
         else
         {
             ctx.status(404);
-            ctx.result(FuncoesJson.gerarResponse(idBicicleta, "404", Retornos.NAO_ENCONTRADO));
+            ctx.result(FuncoesJson.gerarResponse(idBicicleta, "404", DadosJson.NAO_ENCONTRADO));
         }
     }
     //endregion GET Bicicleta
@@ -70,7 +70,7 @@ public class BicicletaControle
         else
         {
             ctx.status(422); // Unprocessable entity
-            ctx.result(FuncoesJson.gerarResponse("-", "422", Retornos.DADOS_INVALIDOS));
+            ctx.result(FuncoesJson.gerarResponse("-", "422", DadosJson.DADOS_INVALIDOS));
         }
     }
 
@@ -93,7 +93,7 @@ public class BicicletaControle
                     String bodyDevolucao = FuncoesJson.gerarRequestDevolucao(tranca, bicicleta);
 
                     // Chamada para o método POST /devolucao do microsserviço Devolução
-                    Unirest.post(Endpoints.MICROSSERVICO_ALUGUEL_DEVOLUCAO).body(body).asJson();
+                    Unirest.post(Endpoints.MICROSSERVICO_ALUGUEL_DEVOLUCAO).body(bodyDevolucao).asJson();
                 }
 
                 bicicleta.setStatus(Status.Bicicleta.DISPONIVEL);
@@ -113,19 +113,19 @@ public class BicicletaControle
                      }).ifSuccess(response -> {
                             ctx.status(200);
                             ctx.result(FuncoesJson.gerarResponse(bicicleta.getId(), "200",
-                                                                 Retornos.DADOS_CADASTRADOS));
+                                                                 DadosJson.DADOS_CADASTRADOS));
                         });
             }
             else
             {
                 ctx.status(422);
-                ctx.result(FuncoesJson.gerarResponse(bicicleta.getId(), "422", Retornos.DADOS_INVALIDOS));
+                ctx.result(FuncoesJson.gerarResponse(bicicleta.getId(), "422", DadosJson.DADOS_INVALIDOS));
             }
         }
         else
         {
             ctx.status(404);
-            ctx.result(FuncoesJson.gerarResponse("-", "404", Retornos.DADOS_INVALIDOS));
+            ctx.result(FuncoesJson.gerarResponse("-", "404", DadosJson.DADOS_INVALIDOS));
         }
     }
 
@@ -160,20 +160,20 @@ public class BicicletaControle
                      }).ifSuccess(response -> {
                             ctx.status(200);
                             ctx.result(FuncoesJson.gerarResponse(bicicleta.getId(), "200",
-                                                                     Retornos.DADOS_CADASTRADOS));
+                                                                     DadosJson.DADOS_CADASTRADOS));
                         });
             }
             else
             {
                 ctx.status(422);
                 ctx.result(FuncoesJson.gerarResponse("-", "422",
-                        Retornos.NAO_ENCONTRADO + "ou não precisa de reparo"));
+                        DadosJson.NAO_ENCONTRADO + "ou não precisa de reparo"));
             }
         }
         else
         {
             ctx.status(400);
-            ctx.result(FuncoesJson.gerarResponse("-", "404", Retornos.NAO_ENCONTRADO));
+            ctx.result(FuncoesJson.gerarResponse("-", "404", DadosJson.NAO_ENCONTRADO));
         }
     }
 
@@ -204,7 +204,7 @@ public class BicicletaControle
             if (statusBicicletaAusente)
             {
                 ctx.status(422);
-                ctx.result(FuncoesJson.gerarResponse(idBicicleta, "422", Retornos.DADOS_INVALIDOS));
+                ctx.result(FuncoesJson.gerarResponse(idBicicleta, "422", DadosJson.DADOS_INVALIDOS));
             }
             else
             {
@@ -215,7 +215,7 @@ public class BicicletaControle
         else
         {
             ctx.status(404);
-            ctx.result(FuncoesJson.gerarResponse(idBicicleta, "404", Retornos.NAO_ENCONTRADO));
+            ctx.result(FuncoesJson.gerarResponse(idBicicleta, "404", DadosJson.NAO_ENCONTRADO));
         }
     }
     //endregion POST Bicicleta
@@ -238,7 +238,7 @@ public class BicicletaControle
         else
         {
             ctx.status(404);
-            ctx.result(FuncoesJson.gerarResponse(idBicicleta, "404", Retornos.NAO_ENCONTRADO));
+            ctx.result(FuncoesJson.gerarResponse(idBicicleta, "404", DadosJson.NAO_ENCONTRADO));
         }
     }
     //endregion PUT Bicicleta
@@ -276,7 +276,7 @@ public class BicicletaControle
         else
         {
             ctx.status(404);
-            ctx.result(FuncoesJson.gerarResponse(idBicicleta, "404", Retornos.NAO_ENCONTRADO));
+            ctx.result(FuncoesJson.gerarResponse(idBicicleta, "404", DadosJson.NAO_ENCONTRADO));
         }
     }
     //endregion DELETE Bicicleta
