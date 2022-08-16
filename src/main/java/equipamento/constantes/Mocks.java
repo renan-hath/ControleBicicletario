@@ -37,4 +37,9 @@ public class Mocks
 
     public static final String ANO_ERRO = "ZZZZ";
 
+    // Microsserviço Externo
+    public static final String EMAIL_CICLISTA = "email_ciclista@mockado.com";
+    public static final String EMAIL_FUNCIONARIO = "email_funcionario@mockado.com";
+    public static final String MATRICULA_FUNCIONARIO = "842387423";
+
 }

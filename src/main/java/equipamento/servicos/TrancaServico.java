@@ -1,10 +1,9 @@
 package equipamento.servicos;
 
-import com.google.gson.Gson;
 import equipamento.constantes.FormatoDados;
 import equipamento.constantes.Mocks;
 import equipamento.constantes.Status;
-import equipamento.entidades.Tranca;
+import equipamento.modelos.Tranca;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -171,21 +170,6 @@ public class TrancaServico
         }
 
         return false;
-    }
-
-    public static String montarEmail_TrancaRedeDeTotens(String emailFuncionario, String operacao, Date dataHora,
-                                                        Integer numeroTranca, String matriculaFuncionario)
-    {
-        SimpleDateFormat dateFormater = new SimpleDateFormat(FormatoDados.DATA);
-
-        String bodyEmail = "{" +
-                                "\"email\": \""    + emailFuncionario + "\"," +
-                                "\"mensagem\": \"" + operacao + " da Tranca " + numeroTranca + " na rede de Totens, " +
-                                "pelo reparador de matrícula " + matriculaFuncionario + " na data " +
-                                 dateFormater.format(dataHora) + "\"" +
-                           "}";
-
-        return bodyEmail;
     }
     //endregion Métodos do serviço Tranca
 }

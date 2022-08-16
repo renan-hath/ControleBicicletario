@@ -1,14 +1,13 @@
 package equipamento.servicos;
 
-import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import equipamento.constantes.Endpoints;
 import equipamento.constantes.FormatoDados;
 import equipamento.constantes.Mocks;
 import equipamento.constantes.Status;
-import equipamento.entidades.Bicicleta;
-import equipamento.entidades.Totem;
-import equipamento.entidades.Tranca;
+import equipamento.modelos.Bicicleta;
+import equipamento.modelos.Totem;
+import equipamento.modelos.Tranca;
 import equipamento.util.FuncoesJson;
 import kong.unirest.Unirest;
 
@@ -156,20 +155,7 @@ public class BicicletaServico
         if (statusTranca.equals(Status.Tranca.LIVRE) && statusBicicleta.equals(Status.Bicicleta.NOVA)
                                                      || statusBicicleta.equals(Status.Bicicleta.EM_REPARO)
                                                      || statusBicicleta.equals(Status.Bicicleta.EM_USO))
-        {
-            if (statusBicicleta.equals(Status.Bicicleta.EM_USO))
-            {
-                String body = "{" +
-                                "\"idTranca\": \"" + tranca.getId() + "\"," +
-                                "\"idBicicleta\": \"" + bicicleta.getId() + "\"" +
-                              "}";
-
-                // Chamada para o método POST /devolucao do microsserviço Devolução
-                Unirest.post(Endpoints.MICROSSERVICO_ALUGUEL_DEVOLUCAO).body(body).asJson();
-            }
-
             return true;
-        }
         else
             return false;
     }

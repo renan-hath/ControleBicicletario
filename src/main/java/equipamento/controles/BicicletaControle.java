@@ -3,10 +3,11 @@ package equipamento.controles;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import equipamento.constantes.Endpoints;
+import equipamento.constantes.Mocks;
 import equipamento.constantes.Retornos;
 import equipamento.constantes.Status;
-import equipamento.entidades.Bicicleta;
-import equipamento.entidades.Tranca;
+import equipamento.modelos.Bicicleta;
+import equipamento.modelos.Tranca;
 import equipamento.servicos.TotemServico;
 import io.javalin.http.Context;
 import equipamento.servicos.BicicletaServico;
@@ -82,18 +83,25 @@ public class BicicletaControle
 
         Tranca       tranca = TrancaServico.getTranca(idTranca);
         Bicicleta bicicleta = BicicletaServico.getBicicleta(idBicicleta);
-        bicicleta.setStatus(Status.Bicicleta.NOVA);
 
         if (tranca != null)
         {
             if (BicicletaServico.validaStatusTrancaBicicleta(tranca, bicicleta))
             {
+                if (bicicleta.getStatus().equals(Status.Bicicleta.EM_USO.toString()))
+                {
+                    String bodyDevolucao = FuncoesJson.gerarRequestDevolucao(tranca, bicicleta);
+
+                    // Chamada para o método POST /devolucao do microsserviço Devolução
+                    Unirest.post(Endpoints.MICROSSERVICO_ALUGUEL_DEVOLUCAO).body(body).asJson();
+                }
+
                 bicicleta.setStatus(Status.Bicicleta.DISPONIVEL);
                 tranca.setBicicleta(bicicleta.getId());
                 tranca.setStatus(Status.Tranca.OCUPADA);
                 TotemServico.postBicicletaRedeDeTotens(tranca.getId(), bicicleta);
 
-                String bodyEmail = TotemServico.montarEmail_BicicletaRedeDeTotens("emailCiclista@mockado.com",
+                String bodyEmail = FuncoesJson.gerarRequestEnviarEmail(Mocks.EMAIL_CICLISTA,
                                    "Inclusão", new Date(System.currentTimeMillis()), bicicleta.getNumero(),
                                     tranca.getNumero());
 
@@ -140,7 +148,7 @@ public class BicicletaControle
                 tranca.setBicicleta(null);
                 TotemServico.postBicicleta_RetirarDaRedeTotens(bicicleta);
 
-                String bodyEmail = TotemServico.montarEmail_BicicletaRedeDeTotens("emailCiclista@mockado.com",
+                String bodyEmail = FuncoesJson.gerarRequestEnviarEmail(Mocks.EMAIL_CICLISTA,
                         "Retirada", new Date(System.currentTimeMillis()), bicicleta.getNumero(),
                         tranca.getNumero());
 

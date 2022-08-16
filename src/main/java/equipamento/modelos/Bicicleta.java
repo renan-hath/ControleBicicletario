@@ -1,4 +1,4 @@
-package equipamento.entidades;
+package equipamento.modelos;
 
 import equipamento.constantes.Status;
 import java.util.UUID;

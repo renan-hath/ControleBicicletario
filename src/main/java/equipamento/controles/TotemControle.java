@@ -2,9 +2,9 @@ package equipamento.controles;
 
 import com.google.gson.Gson;
 import equipamento.constantes.Retornos;
-import equipamento.entidades.Bicicleta;
-import equipamento.entidades.Totem;
-import equipamento.entidades.Tranca;
+import equipamento.modelos.Bicicleta;
+import equipamento.modelos.Totem;
+import equipamento.modelos.Tranca;
 import equipamento.servicos.TotemServico;
 import equipamento.util.FuncoesJson;
 import io.javalin.http.Context;

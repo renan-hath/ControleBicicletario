@@ -3,10 +3,11 @@ package equipamento.controles;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import equipamento.constantes.Endpoints;
+import equipamento.constantes.Mocks;
 import equipamento.constantes.Retornos;
 import equipamento.constantes.Status;
-import equipamento.entidades.Bicicleta;
-import equipamento.entidades.Tranca;
+import equipamento.modelos.Bicicleta;
+import equipamento.modelos.Tranca;
 import equipamento.servicos.BicicletaServico;
 import equipamento.servicos.TotemServico;
 import equipamento.servicos.TrancaServico;
@@ -114,8 +115,8 @@ public class TrancaControle
             tranca.setStatus(Status.Tranca.LIVRE);
             TotemServico.postTranca_IntegrarNaRedeDeTotens(idTotem, tranca);
 
-            String bodyEmail = TrancaServico.montarEmail_TrancaRedeDeTotens("emailFuncionario@mockado.com",
-                    "Inclusão", new Date(System.currentTimeMillis()), tranca.getNumero(), "numMatriculaFuncionarioMockado");
+            String bodyEmail = FuncoesJson.gerarRequestEnviarEmail(Mocks.EMAIL_FUNCIONARIO,
+                    "Inclusão", new Date(System.currentTimeMillis()), tranca.getNumero(), Mocks.MATRICULA_FUNCIONARIO);
 
             // Chamada para o método POST /enviarEmail do microsserviço Externo
             Unirest.post(Endpoints.MICROSSERVICO_EXTERNO_ENVIAREMAIL).body(bodyEmail).asJson().
@@ -151,9 +152,9 @@ public class TrancaControle
                 {
                     TotemServico.postTranca_RetirarDaRedeDeTotens(tranca);
 
-                    String bodyEmail = TrancaServico.montarEmail_TrancaRedeDeTotens("emailFuncionario@mockado.com",
+                    String bodyEmail = FuncoesJson.gerarRequestEnviarEmail(Mocks.EMAIL_FUNCIONARIO,
                                                                            "Retirada", new Date(System.currentTimeMillis()),
-                                                                                    tranca.getNumero(), "numMatriculaFuncionarioMockado");
+                                                                                    tranca.getNumero(), Mocks.MATRICULA_FUNCIONARIO);
 
                     // Chamada para o método POST /enviarEmail do microsserviço Externo
                     Unirest.post(Endpoints.MICROSSERVICO_EXTERNO_ENVIAREMAIL).body(bodyEmail).asJson().

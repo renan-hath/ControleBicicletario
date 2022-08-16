@@ -1,4 +1,4 @@
-package equipamento.entidades;
+package equipamento.modelos;
 
 import java.util.ArrayList;
 import java.util.UUID;

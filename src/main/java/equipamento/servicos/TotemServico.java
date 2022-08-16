@@ -1,13 +1,11 @@
 package equipamento.servicos;
 
-import com.google.gson.Gson;
-import com.google.gson.JsonObject;
 import equipamento.constantes.FormatoDados;
 import equipamento.constantes.Mocks;
 import equipamento.constantes.Status;
-import equipamento.entidades.Bicicleta;
-import equipamento.entidades.Totem;
-import equipamento.entidades.Tranca;
+import equipamento.modelos.Bicicleta;
+import equipamento.modelos.Totem;
+import equipamento.modelos.Tranca;
 import equipamento.util.FuncoesJson;
 
 import java.text.SimpleDateFormat;
@@ -248,20 +246,6 @@ public class TotemServico
         int tamanhoRedeTotens = totens.size();
 
         return tamanhoRedeTotens;
-    }
-
-    public static String montarEmail_BicicletaRedeDeTotens(String emailCiclista, String operacao, Date dataHora,
-                                                           Integer numeroBicicleta, Integer numeroTranca)
-    {
-        SimpleDateFormat dateFormater = new SimpleDateFormat(FormatoDados.DATA);
-
-        String bodyEmail = "{" +
-                                "\"email\": \""    + emailCiclista + "\"," +
-                                "\"mensagem\": \"" + operacao + " da Bicicleta " + numeroBicicleta + " de tranca " +
-                                 numeroTranca + "na rede de Totens, na data " + dateFormater.format(dataHora) + "\"" +
-                           "}";
-
-        return bodyEmail;
     }
     //endregion Métodos do serviço Totem
 }

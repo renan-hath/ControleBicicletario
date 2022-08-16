@@ -1,17 +1,14 @@
 import equipamento.constantes.Mocks;
 import equipamento.constantes.Status;
-import equipamento.Aplicacao;
-import equipamento.entidades.Bicicleta;
-import equipamento.entidades.Totem;
-import equipamento.entidades.Tranca;
+import equipamento.modelos.Bicicleta;
+import equipamento.modelos.Totem;
+import equipamento.modelos.Tranca;
 import equipamento.servicos.BicicletaServico;
 import equipamento.servicos.TotemServico;
 import equipamento.servicos.TrancaServico;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -122,7 +119,7 @@ public class TestesUnidade
     }
 
     //region PUT
-    @Test // 11 - PUT Bicicleta
+    @Test // 7 - PUT Bicicleta
     void putBicicleta_test()
     {
         BicicletaServico.deleteBicicletas();
@@ -141,7 +138,7 @@ public class TestesUnidade
     //endregion PUT
 
     //region DELETE
-    @Test // 12 - DELETE Bicicleta
+    @Test // 8 - DELETE Bicicleta
     void deleteBicicleta_test()
     {
         BicicletaServico.deleteEntidades();
@@ -162,7 +159,7 @@ public class TestesUnidade
     //region Tranca
 
     //region GET
-    @Test // 15 - GET Trancas
+    @Test // 9 - GET Trancas
     void getTrancas_test()
     {
         BicicletaServico.deleteEntidades();
@@ -195,7 +192,7 @@ public class TestesUnidade
         assertEquals(tranca3.getStatus(), trancasReturn.get(2).getStatus());
     }
 
-    @Test // 16 - GET Tranca
+    @Test // 10 - GET Tranca
     void getTranca_test()
     {
         BicicletaServico.deleteEntidades();
@@ -212,7 +209,7 @@ public class TestesUnidade
         assertEquals(tranca.getStatus(), trancaReturn.getStatus());
     }
 
-    @Test // 17 - GET Tranca (Erro)
+    @Test // 11 - GET Tranca (Erro)
     void getTranca_testErro()
     {
         Tranca trancaReturn = TrancaServico.getTranca("80802020");
@@ -221,7 +218,7 @@ public class TestesUnidade
     }
 
     //region POST
-    @Test // 20 - POST Tranca
+    @Test // 12 - POST Tranca
     void postTranca_test()
     {
         BicicletaServico.deleteEntidades();
@@ -240,7 +237,7 @@ public class TestesUnidade
         assertEquals(tranca.getModelo(), trancaReturn.getModelo());
     }
 
-    @Test // 21 - POST Tranca (Erro)
+    @Test // 13 - POST Tranca (Erro)
     void postTranca_testErro()
     {
         Tranca tranca = new Tranca (Mocks.TRANCA1_NUMERO, Mocks.TRANCA1_LOCALIZACAO, Mocks.ANO_ERRO, Mocks.TRANCA1_MODELO);
@@ -251,7 +248,7 @@ public class TestesUnidade
     }
 
     //region PUT
-    @Test // 26 - PUT Tranca
+    @Test // 14 - PUT Tranca
     void putTranca_test()
     {
         BicicletaServico.deleteEntidades();
@@ -271,7 +268,7 @@ public class TestesUnidade
     //endregion PUT
 
     //region DELETE
-    @Test // 27 - DELETE Tranca
+    @Test // 15 - DELETE Tranca
     void deleteTranca_test()
     {
         BicicletaServico.deleteEntidades();
@@ -291,7 +288,7 @@ public class TestesUnidade
     //region Totem
 
     //region GET
-    @Test // 29 - GET Totens
+    @Test // 16 - GET Totens
     void getTotens_test()
     {
         Totem totem = TotemServico.getTotem_mock();
@@ -301,7 +298,7 @@ public class TestesUnidade
         assertEquals(totem.getLocalizacao(), totensReturn.get(0).getLocalizacao());
     }
 
-    @Test // 30 - GET Trancas Totem
+    @Test // 17 - GET Trancas Totem
     void getTrancasTotem_test()
     {
         BicicletaServico.deleteEntidades();
@@ -319,7 +316,7 @@ public class TestesUnidade
         assertEquals(tranca.getStatus(), trancasReturn.get(0).getStatus());
     }
 
-    @Test // 31 - GET Bicicletas Totem
+    @Test // 18 - GET Bicicletas Totem
     void getBicicletasTotem_test()
     {
         BicicletaServico.deleteEntidades();
@@ -338,7 +335,7 @@ public class TestesUnidade
     //endregion GET
 
     //region POST
-    @Test // 33 - POST Totem
+    @Test // 19 - POST Totem
     void postTotem_test()
     {
         BicicletaServico.deleteEntidades();
@@ -351,7 +348,7 @@ public class TestesUnidade
     //endregion POST
 
     //region PUT
-    @Test // 34 - PUT Totem
+    @Test // 20 - PUT Totem
     void putTotem_test()
     {
         BicicletaServico.deleteEntidades();
@@ -366,7 +363,7 @@ public class TestesUnidade
     //endregion PUT
 
     //region DELETE
-    @Test // 36 - DELETE Totem
+    @Test // 21 - DELETE Totem
     void deleteTotem_test()
     {
         BicicletaServico.deleteEntidades();
